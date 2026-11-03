@@ -29,7 +29,7 @@ public class KotlinWhenEnumTest extends KotlinValidationTestBase {
 	public void bytecodeSnapshots() throws Exception {
 		assertSnapshot(KotlinWhenEnumTarget.class, "whenEnum",
 				"without_else.txt", //
-				KOTLIN_2_0, KOTLIN_1_6);
+				KOTLIN_2_5, KOTLIN_2_0, KOTLIN_1_6);
 		assertSnapshot(KotlinWhenEnumTarget.class, "whenEnumRedundantElse",
 				"redundant_else.txt", //
 				KOTLIN_1_6);
@@ -39,7 +39,7 @@ public class KotlinWhenEnumTest extends KotlinValidationTestBase {
 		assertSnapshot(KotlinWhenEnumTarget.class,
 				"whenByNullableEnumWithNullCaseAndWithoutElse",
 				"nullable_case_without_else.txt", //
-				KOTLIN_2_0, KOTLIN_1_6);
+				KOTLIN_2_5, KOTLIN_2_0, KOTLIN_1_6);
 		assertSnapshot(KotlinWhenEnumTarget.class,
 				"whenByNullableEnumWithoutNullCaseAndWithElse",
 				"nullable_else.txt", //

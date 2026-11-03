@@ -29,7 +29,7 @@ public class KotlinWhenGuardTest extends KotlinValidationTestBase {
 	public void bytecodeSnapshots() throws Exception {
 		assertSnapshot(KotlinWhenGuardTarget.class, //
 				"example", "guard.txt", //
-				KOTLIN_2_2);
+				KOTLIN_2_5, KOTLIN_2_2);
 	}
 
 }
