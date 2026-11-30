@@ -1,9 +1,11 @@
    L0
+// previous instruction starts ignore range 0
     LDC "org.jacoco.core.test.validation.kotlin.targets.KotlinSerializableEnumTarget.E"
     INVOKESTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableEnumTarget$E.values ()[Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableEnumTarget$E;
     CHECKCAST [Ljava/lang/Enum;
     INVOKESTATIC kotlinx/serialization/internal/EnumsKt.createSimpleEnumSerializer (Ljava/lang/String;[Ljava/lang/Enum;)Lkotlinx/serialization/KSerializer;
     ARETURN
     LINENUMBER 5 L0
+// previous instruction ends ignore range 0
     MAXSTACK = 2
     MAXLOCALS = 0

@@ -1,5 +1,6 @@
   @Lkotlin/jvm/JvmStatic;()
    L0
+// previous instruction starts ignore range 0
     ALOAD 1
     ALOAD 2
     ICONST_0
@@ -12,5 +13,6 @@
     LOCALVARIABLE output Lkotlinx/serialization/encoding/CompositeEncoder; L0 L1 1
     LOCALVARIABLE serialDesc Lkotlinx/serialization/descriptors/SerialDescriptor; L0 L1 2
     LINENUMBER 5 L0
+// previous instruction ends ignore range 0
     MAXSTACK = 4
     MAXLOCALS = 3

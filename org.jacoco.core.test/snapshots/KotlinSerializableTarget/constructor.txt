@@ -1,4 +1,5 @@
    L0
+// previous instruction starts ignore range 0
     ICONST_1
     ICONST_1
     ILOAD 1
@@ -22,5 +23,6 @@
     LOCALVARIABLE data Ljava/lang/String; L0 L2 2
     LOCALVARIABLE serializationConstructorMarker Lkotlinx/serialization/internal/SerializationConstructorMarker; L0 L2 3
     LINENUMBER 5 L0
+// previous instruction ends ignore range 0
     MAXSTACK = 3
     MAXLOCALS = 4
