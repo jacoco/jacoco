@@ -1,0 +1,10 @@
+  @Lorg/jetbrains/annotations/NotNull;() // invisible
+   L0
+    GETSTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$$serializer.INSTANCE : Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$$serializer;
+    CHECKCAST kotlinx/serialization/KSerializer
+    ARETURN
+   L1
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$Companion; L0 L1 0
+    LINENUMBER 5 L0
+    MAXSTACK = 1
+    MAXLOCALS = 1

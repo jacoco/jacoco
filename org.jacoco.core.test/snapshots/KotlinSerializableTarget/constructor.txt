@@ -1,0 +1,26 @@
+   L0
+    ICONST_1
+    ICONST_1
+    ILOAD 1
+    IAND
+    IF_ICMPEQ L1
+    ILOAD 1
+    ICONST_1
+    GETSTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$$serializer.INSTANCE : Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$$serializer;
+    INVOKEVIRTUAL org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example$$serializer.getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+    INVOKESTATIC kotlinx/serialization/internal/PluginExceptionsKt.throwMissingFieldException (IILkotlinx/serialization/descriptors/SerialDescriptor;)V
+   L1
+    ALOAD 0
+    INVOKESPECIAL java/lang/Object.<init> ()V
+    ALOAD 0
+    ALOAD 2
+    PUTFIELD org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example.data : Ljava/lang/String;
+    RETURN
+   L2
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableTarget$Example; L0 L2 0
+    LOCALVARIABLE seen0 I L0 L2 1
+    LOCALVARIABLE data Ljava/lang/String; L0 L2 2
+    LOCALVARIABLE serializationConstructorMarker Lkotlinx/serialization/internal/SerializationConstructorMarker; L0 L2 3
+    LINENUMBER 5 L0
+    MAXSTACK = 3
+    MAXLOCALS = 4
