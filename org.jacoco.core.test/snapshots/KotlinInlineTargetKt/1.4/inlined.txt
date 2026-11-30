@@ -1,14 +1,16 @@
    L_method_start
+// previous instruction starts ignore range 0
     LDC 0
     ISTORE 1
    L1
+// previous instruction ends ignore range 0
+    LINENUMBER 5 L1
     INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop ()V
    L2
+    LINENUMBER 6 L2
     RETURN
    L_method_end
     LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinInlineTarget; L_method_start L_method_end 0
     LOCALVARIABLE $i$f$inlined I L1 L_method_end 1
-    LINENUMBER 5 L1
-    LINENUMBER 6 L2
     MAXSTACK = 1
     MAXLOCALS = 2

@@ -33,9 +33,10 @@ final class KotlinGeneratedFilter implements IFilter {
 		if (hasLineNumber(methodNode)) {
 			for (final AbstractInsnNode i : methodNode.instructions) {
 				if (AbstractInsnNode.LINE == i.getType()) {
+					output.ignore(methodNode.instructions.getFirst(),
+							i.getPrevious());
 					break;
 				}
-				output.ignore(i, i);
 			}
 			return;
 		}
