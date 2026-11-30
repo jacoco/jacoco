@@ -21,9 +21,11 @@ object KotlinJvmOverloadsTarget {
 
     @JvmOverloads // assertEmpty()
     fun example(p1: String = "p1", p2: String = "p2") { // assertFullyCovered()
-        nop(p1 + p2) // assertFullyCovered()
+        nop(p1) // assertFullyCovered()
+        nop(p2) // assertFullyCovered()
     } // assertFullyCovered()
 
+    @JvmOverloads
     private fun use() { // assertEmpty()
         example() // assertFullyCovered()
     } // assertFullyCovered()
@@ -31,6 +33,7 @@ object KotlinJvmOverloadsTarget {
     private fun useOneliner() = example() // assertFullyCovered()
 
     class Example @JvmOverloads constructor(p1: String = "p1", p2: String = "p2") { // assertFullyCovered()
+        @JvmOverloads
         constructor(p: Any) : this() // assertFullyCovered()
     }
 

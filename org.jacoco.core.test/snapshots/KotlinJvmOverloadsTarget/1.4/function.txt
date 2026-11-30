@@ -1,0 +1,25 @@
+  @Lkotlin/jvm/JvmOverloads;() // invisible
+   L_method_start
+    ALOAD 1
+    LDC "p1"
+    INVOKESTATIC kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+    ALOAD 2
+    LDC "p2"
+    INVOKESTATIC kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+   L1
+    ALOAD 1
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
+   L2
+    ALOAD 2
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
+   L3
+    RETURN
+   L_method_end
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinJvmOverloadsTarget; L_method_start L_method_end 0
+    LOCALVARIABLE p1 Ljava/lang/String; L_method_start L_method_end 1
+    LOCALVARIABLE p2 Ljava/lang/String; L_method_start L_method_end 2
+    LINENUMBER 5 L1
+    LINENUMBER 6 L2
+    LINENUMBER 7 L3
+    MAXSTACK = 2
+    MAXLOCALS = 3
