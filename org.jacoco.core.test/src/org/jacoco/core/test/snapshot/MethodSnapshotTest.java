@@ -47,9 +47,36 @@ public final class MethodSnapshotTest {
 		}
 		assertTrue(s2.exists());
 
-		MethodSnapshot.assertSnapshot(MethodSnapshotTest.class, "<init>", s2,
-				s1);
+		MethodSnapshot.assertSnapshot(MethodSnapshotTest.class,
+				// regex without descriptor
+				"<[a-z]++>", s2, s1);
+		MethodSnapshot.assertSnapshot(MethodSnapshotTest.class,
+				// regex with descriptor
+				"<[a-z]++>\\(\\)V", s2, s1);
 		assertFalse(s1.exists());
+	}
+
+	@Test
+	public void testFind() throws Exception {
+		final File s1 = new File(folder.getRoot(), "s1.txt");
+		final File s2 = new File(folder.getRoot(), "s2.txt");
+
+		try {
+			MethodSnapshot.assertSnapshot(MethodSnapshotTest.class,
+					// without descriptor
+					"<foo>", s1, s2);
+			fail("AssertionError expected");
+		} catch (final AssertionError e) {
+			assertEquals("Method not found: <foo>", e.getMessage());
+		}
+		try {
+			MethodSnapshot.assertSnapshot(MethodSnapshotTest.class,
+					// with descriptor
+					"<init>\\(\\)Lfoo;", s1, s2);
+			fail("AssertionError expected");
+		} catch (final AssertionError e) {
+			assertEquals("Method not found: <init>\\(\\)Lfoo;", e.getMessage());
+		}
 	}
 
 }

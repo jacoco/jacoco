@@ -1,0 +1,10 @@
+  @Lkotlin/jvm/JvmOverloads;() // invisible
+    ALOAD 0
+    ACONST_NULL
+    ACONST_NULL
+    ICONST_3
+    ACONST_NULL
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinJvmOverloadsTarget$Example.<init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+    RETURN
+    MAXSTACK = 5
+    MAXLOCALS = 1
