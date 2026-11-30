@@ -1,0 +1,22 @@
+   L_method_start
+    ILOAD 3
+    ICONST_2
+    IAND
+    IFEQ L_after
+    ILOAD 1
+    IFEQ L2
+    LDC "a"
+    GOTO L3
+   L2
+    LDC "b"
+   L3
+    ASTORE 2
+   L_after
+    ALOAD 0
+    ILOAD 1
+    ALOAD 2
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinDefaultArgumentsTarget$Constructor.<init> (ZLjava/lang/String;)V
+    RETURN
+    LINENUMBER 5 L_method_start
+    MAXSTACK = 3
+    MAXLOCALS = 5

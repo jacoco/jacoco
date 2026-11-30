@@ -1,0 +1,15 @@
+   L_method_start
+    ILOAD 3
+    ICONST_1
+    IAND
+    IFEQ L_after
+    LCONST_0
+    LSTORE 1
+   L_after
+    ALOAD 0
+    LLOAD 1
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinDefaultArgumentsTarget.longParameter (J)V
+    RETURN
+    LINENUMBER 5 L_method_start
+    MAXSTACK = 3
+    MAXLOCALS = 5
