@@ -1,0 +1,13 @@
+   L0
+    NEW kotlinx/serialization/internal/ObjectSerializer
+    DUP
+    LDC "org.jacoco.core.test.validation.kotlin.targets.KotlinSerializableObjectTarget.Example"
+    GETSTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableObjectTarget$Example.INSTANCE : Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableObjectTarget$Example;
+    ICONST_0
+    ANEWARRAY java/lang/annotation/Annotation
+    INVOKESPECIAL kotlinx/serialization/internal/ObjectSerializer.<init> (Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/annotation/Annotation;)V
+    CHECKCAST kotlinx/serialization/KSerializer
+    ARETURN
+    LINENUMBER 5 L0
+    MAXSTACK = 5
+    MAXLOCALS = 0

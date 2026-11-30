@@ -20,7 +20,7 @@ import kotlinx.serialization.Serializable
 object KotlinSerializableObjectTarget {
 
     @Serializable // assertFullyCovered()
-    private object Example { // assertEmpty()
+    object Example { // assertEmpty()
     } // assertFullyCovered()
 
     @JvmStatic
