@@ -35,8 +35,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_invalid_comment()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"// first comment ignored", //
 							"RETURN", //
@@ -51,8 +51,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_no_range_start()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"RETURN", //
 							"// previous instruction ends ignore range NAME")));
@@ -66,8 +66,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_no_range_end()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"RETURN", //
 							"// previous instruction starts ignore range NAME")));
@@ -81,8 +81,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_duplicate_range_start()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"RETURN", //
 							"// previous instruction starts ignore range NAME", //
@@ -97,8 +97,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_duplicate_range_end()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"RETURN", //
 							"// previous instruction starts ignore range NAME", //
@@ -114,8 +114,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 	public void assertSnapshot_should_throw_when_no_branches_for_replacement()
 			throws Exception {
 		try {
-			assertSnapshot(/* filter */ null, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(/* filter */ null, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"RETURN", //
 							"// previous instruction replaced by NAME")));
@@ -136,8 +136,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 			}
 		};
 		try {
-			assertSnapshot(filter, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(filter, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"NOP", //
 							"// previous instruction starts ignore range NAME_BB", //
@@ -172,8 +172,8 @@ public class FilterTestBaseTest extends FilterTestBase {
 			}
 		};
 		try {
-			assertSnapshot(filter, context, /* method name */ null,
-					/* method descriptor */ null,
+			assertSnapshot(filter, context, /* method access */ 0,
+					/* method name */ null, /* method descriptor */ null,
 					new StringReader(TextBlock.lines( //
 							"IFEQ LABEL", // ,
 							"// previous instruction replaced by NAME", //

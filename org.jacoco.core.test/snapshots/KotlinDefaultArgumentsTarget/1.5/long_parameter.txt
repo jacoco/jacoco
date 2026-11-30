@@ -3,6 +3,8 @@
     ICONST_1
     IAND
     IFEQ L_after
+// previous instruction starts ignore range 0
+// previous instruction ends ignore range 0
     LCONST_0
     LSTORE 1
    L_after
