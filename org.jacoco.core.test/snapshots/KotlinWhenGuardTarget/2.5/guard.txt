@@ -23,9 +23,12 @@
     ALOAD 2
     INSTANCEOF org/jacoco/core/test/validation/kotlin/targets/KotlinWhenGuardTarget$S$S2
     IFEQ L_throw
+// previous instruction starts ignore range 0
+// previous instruction ends ignore range 0
     LDC "S2"
     GOTO L_after
    L_throw
+// previous instruction starts ignore range 1
     ALOAD 2
     INVOKESTATIC kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException (Ljava/lang/Object;)Ljava/lang/Void;
     POP
@@ -33,6 +36,7 @@
     DUP
     INVOKESPECIAL kotlin/KotlinNothingValueException.<init> ()V
     ATHROW
+// previous instruction ends ignore range 1
    L_after
     ARETURN
    L_method_end

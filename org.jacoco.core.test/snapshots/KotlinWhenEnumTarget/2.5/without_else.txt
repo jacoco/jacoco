@@ -6,9 +6,12 @@
     INVOKEVIRTUAL org/jacoco/core/test/validation/kotlin/targets/KotlinWhenEnumTarget$Enum.ordinal ()I
     IALOAD
     TABLESWITCH
-      1: L_case_a
-      2: L_case_b
-      default: L_default
+      1: L_case_a        // note: branch 1
+      2: L_case_b        // note: branch 2
+      default: L_default // note: branch 0
+// previous instruction replaced by R
+// previous instruction branch 1 creates branch 0 for R
+// previous instruction branch 2 creates branch 1 for R
    L_case_a
     LDC "a"
     GOTO L_after
@@ -16,6 +19,7 @@
     LDC "b"
     GOTO L_after
    L_default
+// previous instruction starts ignore range 0
     ALOAD 2
     INVOKESTATIC kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException (Ljava/lang/Object;)Ljava/lang/Void;
     POP
@@ -23,6 +27,7 @@
     DUP
     INVOKESPECIAL kotlin/KotlinNothingValueException.<init> ()V
     ATHROW
+// previous instruction ends ignore range 0
    L_after
     ARETURN
    L_method_end
