@@ -27,6 +27,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/1.4/expression.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/2.0/expression.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenSealedTarget/2.5/expression.txt");
 	}
 
 	@Test
@@ -67,6 +71,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/1.4/single_case.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.6/single_case.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenSealedTarget/2.5/single_case.txt");
 	}
 
 	@Test
@@ -83,6 +91,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/1.4/statement.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.5/statement.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenSealedTarget/2.5/statement.txt");
 	}
 
 	@Test
@@ -102,6 +114,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_when_with_guard() {
 		assertSnapshot(filter, "snapshots/KotlinWhenGuardTarget/2.2/guard.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenGuardTarget/2.5/guard.txt");
 	}
 
 	@Test
@@ -110,6 +126,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenEnumTarget/1.6/without_else.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenEnumTarget/2.0/without_else.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenEnumTarget/2.5/without_else.txt");
 	}
 
 	@Test
@@ -118,6 +138,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenEnumTarget/1.6/nullable_case_without_else.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenEnumTarget/2.0/nullable_case_without_else.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenEnumTarget/2.5/nullable_case_without_else.txt");
 	}
 
 	@Test
