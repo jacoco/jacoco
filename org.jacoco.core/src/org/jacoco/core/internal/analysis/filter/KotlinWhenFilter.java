@@ -50,11 +50,25 @@ final class KotlinWhenFilter implements IFilter {
 			if (start.getType() != AbstractInsnNode.LABEL) {
 				return;
 			}
-			cursor = start;
-
-			nextIsType(Opcodes.NEW, EXCEPTION);
-			nextIs(Opcodes.DUP);
-			nextIsInvoke(Opcodes.INVOKESPECIAL, EXCEPTION, "<init>", "()V");
+			cursor = skipNonOpcodes(start);
+			if (cursor != null && cursor.getOpcode() == Opcodes.ALOAD) {
+				// After Kotlin 2.5.0
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				nextIsInvoke(Opcodes.INVOKESTATIC,
+						"kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt",
+						"throwNoWhenBranchMatchedException",
+						"(Ljava/lang/Object;)Ljava/lang/Void;");
+				nextIs(Opcodes.POP);
+				nextIsType(Opcodes.NEW, "kotlin/KotlinNothingValueException");
+				nextIs(Opcodes.DUP);
+				nextIsInvoke(Opcodes.INVOKESPECIAL,
+						"kotlin/KotlinNothingValueException", "<init>", "()V");
+			} else {
+				cursor = start;
+				nextIsType(Opcodes.NEW, EXCEPTION);
+				nextIs(Opcodes.DUP);
+				nextIsInvoke(Opcodes.INVOKESPECIAL, EXCEPTION, "<init>", "()V");
+			}
 			nextIs(Opcodes.ATHROW);
 
 			for (AbstractInsnNode i = cursor; i != null; i = i.getPrevious()) {

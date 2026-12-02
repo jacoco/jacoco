@@ -29,7 +29,7 @@ public class KotlinWhenSealedTest extends KotlinValidationTestBase {
 	public void bytecodeSnapshots() throws Exception {
 		assertSnapshot(KotlinWhenSealedTarget.class, "expression",
 				"expression.txt", //
-				KOTLIN_2_0, KOTLIN_1_4);
+				KOTLIN_2_5, KOTLIN_2_0, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class,
 				"expressionWithRedundantElse",
 				"expression_with_redundant_else.txt", //
@@ -46,13 +46,13 @@ public class KotlinWhenSealedTest extends KotlinValidationTestBase {
 				KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class, "statement",
 				"statement.txt", //
-				KOTLIN_2_0, KOTLIN_1_5, KOTLIN_1_4);
+				KOTLIN_2_5, KOTLIN_2_0, KOTLIN_1_5, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class, "indistinguishable",
 				"indistinguishable.txt", //
 				KOTLIN_1_5, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class, "singleCase",
 				"single_case.txt", //
-				KOTLIN_1_6, KOTLIN_1_4);
+				KOTLIN_2_5, KOTLIN_1_6, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class,
 				"indistinguishableSingleCase",
 				"indistinguishable_single_case.txt", //

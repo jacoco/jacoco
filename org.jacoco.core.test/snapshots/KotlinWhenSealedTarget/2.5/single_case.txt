@@ -1,0 +1,28 @@
+   L_method_start
+    ALOAD 1
+    ASTORE 2
+    ALOAD 2
+    INSTANCEOF org/jacoco/core/test/validation/kotlin/targets/KotlinWhenSealedTarget$S1$A
+    IFEQ L_else
+// previous instruction starts ignore range 0
+// previous instruction ends ignore range 0
+    LDC "S1.A"
+    GOTO L_after
+   L_else
+// previous instruction starts ignore range 1
+    ALOAD 2
+    INVOKESTATIC kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException (Ljava/lang/Object;)Ljava/lang/Void;
+    POP
+    NEW kotlin/KotlinNothingValueException
+    DUP
+    INVOKESPECIAL kotlin/KotlinNothingValueException.<init> ()V
+    ATHROW
+// previous instruction ends ignore range 1
+   L_after
+    ARETURN
+   L_method_end
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinWhenSealedTarget; L_method_start L_method_end 0
+    LOCALVARIABLE s Lorg/jacoco/core/test/validation/kotlin/targets/KotlinWhenSealedTarget$S1; L_method_start L_method_end 1
+    LINENUMBER 5 L_method_start
+    MAXSTACK = 2
+    MAXLOCALS = 3
