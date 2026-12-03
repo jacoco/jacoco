@@ -11,9 +11,12 @@
       org.jacoco.core.test.validation.kotlin.targets.KotlinWhenSealedTarget$Sealed$Sealed2.class
     ]
     TABLESWITCH
-      0: L_case_1
-      1: L_case_2
-      default: L_else
+      0: L_case_1     // note: branch 1
+      1: L_case_2     // note: branch 2
+      default: L_else // note: branch 0
+// previous instruction replaced by R
+// previous instruction branch 1 creates branch 0 for R
+// previous instruction branch 2 creates branch 1 for R
    L_case_1
     LDC "case 1"
     INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
@@ -23,6 +26,7 @@
     INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
     GOTO L_after
    L_else
+// previous instruction starts ignore range 0
     ALOAD 2
     INVOKESTATIC kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException (Ljava/lang/Object;)Ljava/lang/Void;
     POP
@@ -30,6 +34,7 @@
     DUP
     INVOKESPECIAL kotlin/KotlinNothingValueException.<init> ()V
     ATHROW
+// previous instruction ends ignore range 0
    L_after
     RETURN
    L_method_end

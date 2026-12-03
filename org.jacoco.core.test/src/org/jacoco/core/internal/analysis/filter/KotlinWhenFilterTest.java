@@ -33,6 +33,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
 				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
 				"snapshots/KotlinWhenSealedTarget/2.5/expression.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenSealedTarget/2.5-indy/expression.txt");
 	}
 
 	@Test
@@ -113,6 +117,10 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/2.0/statement.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/statement.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
+				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
+				"snapshots/KotlinWhenSealedTarget/2.5-indy/statement.txt");
 	}
 
 	@Test
