@@ -28,6 +28,8 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/2.0/expression.txt");
 		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/expression.txt");
+		assertSnapshot(filter,
 				// https://github.com/JetBrains/kotlin/commit/d3fba8aebfc39eea10ceba72eac85faee5abd7d0
 				// https://github.com/JetBrains/kotlin/commit/0562bdb90c6e0beb87a2bdcd90d2072ed8929ccb
 				"snapshots/KotlinWhenSealedTarget/2.5/expression.txt");
@@ -37,6 +39,8 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 	public void should_not_filter_redundant_else() {
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.4/expression_with_redundant_else.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/expression_with_redundant_else.txt");
 	}
 
 	@Test
@@ -49,6 +53,8 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 	public void should_filter_non_redundant_else_starting_from_1_5() {
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.5/expression_with_non_redundant_else.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/expression_with_non_redundant_else.txt");
 	}
 
 	@Test
@@ -57,12 +63,16 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/1.4/non_sealed_when.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.5/non_sealed_when.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/non_sealed_when.txt");
 	}
 
 	@Test
 	public void should_not_filter_non_sealed_if() {
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.4/non_sealed_if.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/non_sealed_if.txt");
 	}
 
 	@Test
@@ -101,6 +111,8 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 	public void should_filter_statement_starting_from_2_0() {
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/2.0/statement.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/statement.txt");
 	}
 
 	@Test
@@ -109,6 +121,8 @@ public class KotlinWhenFilterTest extends FilterTestBase {
 				"snapshots/KotlinWhenSealedTarget/1.4/indistinguishable.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinWhenSealedTarget/1.5/indistinguishable.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinWhenSealedTarget/2.4.20-indy/indistinguishable.txt");
 	}
 
 	@Test
