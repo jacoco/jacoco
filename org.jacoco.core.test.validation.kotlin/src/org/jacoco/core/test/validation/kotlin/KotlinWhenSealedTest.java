@@ -71,13 +71,16 @@ public class KotlinWhenSealedTest extends KotlinValidationTestBase {
 
 	private static final KotlinVersion KOTLIN_2_4_20_INDY = new KotlinVersionWithIndy(
 			2, 4, 20);
+	private static final KotlinVersion KOTLIN_2_5_INDY = new KotlinVersionWithIndy(
+			2, 5, 0);
 
 	/** Starting from {@link #KOTLIN_1_4} */
 	@Test
 	public void bytecodeSnapshots() throws Exception {
 		assertSnapshot(KotlinWhenSealedTarget.class, "expression",
 				"expression.txt", //
-				KOTLIN_2_5, KOTLIN_2_4_20_INDY, KOTLIN_2_0, KOTLIN_1_4);
+				KOTLIN_2_5_INDY, KOTLIN_2_5, KOTLIN_2_4_20_INDY, KOTLIN_2_0,
+				KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class,
 				"expressionWithRedundantElse",
 				"expression_with_redundant_else.txt", //
@@ -94,8 +97,8 @@ public class KotlinWhenSealedTest extends KotlinValidationTestBase {
 				KOTLIN_2_4_20_INDY, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class, "statement",
 				"statement.txt", //
-				KOTLIN_2_5, KOTLIN_2_4_20_INDY, KOTLIN_2_0, KOTLIN_1_5,
-				KOTLIN_1_4);
+				KOTLIN_2_5_INDY, KOTLIN_2_5, KOTLIN_2_4_20_INDY, KOTLIN_2_0,
+				KOTLIN_1_5, KOTLIN_1_4);
 		assertSnapshot(KotlinWhenSealedTarget.class, "indistinguishable",
 				"indistinguishable.txt", //
 				KOTLIN_2_4_20_INDY, KOTLIN_1_5, KOTLIN_1_4);
