@@ -28,20 +28,26 @@ public class RecordPatternsTest extends ValidationTestBase {
 	}
 
 	public void assertInstanceof(final Line line) {
-		if (JavaVersion.current().isBefore("23") || !isJDKCompiler) {
-			assertFullyCovered(line, 0, 2);
-		} else {
-			// TODO https://bugs.openjdk.org/browse/JDK-8303374
+		if (isJDKCompiler
+				// after https://bugs.openjdk.org/browse/JDK-8303374
+				&& !JavaVersion.current().isBefore("23")
+				// before https://bugs.openjdk.org/browse/JDK-8397218
+				&& JavaVersion.current().isBefore("28")) {
 			assertFullyCovered(line, 2, 4);
+		} else {
+			assertFullyCovered(line, 0, 2);
 		}
 	}
 
 	public void assertSwitchStatementLastCase(final Line line) {
-		if (JavaVersion.current().isBefore("23") || !isJDKCompiler) {
-			assertFullyCovered(line);
-		} else {
-			// TODO https://bugs.openjdk.org/browse/JDK-8303374
+		if (isJDKCompiler
+				// after https://bugs.openjdk.org/browse/JDK-8303374
+				&& !JavaVersion.current().isBefore("23")
+				// before https://bugs.openjdk.org/browse/JDK-8397218
+				&& JavaVersion.current().isBefore("28")) {
 			assertPartlyCovered(line, 2, 2);
+		} else {
+			assertFullyCovered(line);
 		}
 	}
 
@@ -87,13 +93,17 @@ public class RecordPatternsTest extends ValidationTestBase {
 				(!isJDKCompiler ? "ecj"
 						: (JavaVersion.current().isBefore("23") ? "21"
 								: (JavaVersion.current().isBefore("26") ? "23"
-										: "26")))
+										: (JavaVersion.current().isBefore("28")
+												? "26"
+												: "28"))))
 						+ "/instanceof.txt");
 		assertSnapshot(RecordPatternsTarget.class, "switchStatement",
 				(!isJDKCompiler ? "ecj"
 						: (JavaVersion.current().isBefore("23") ? "21"
 								: (JavaVersion.current().isBefore("26") ? "23"
-										: "26")))
+										: (JavaVersion.current().isBefore("28")
+												? "26"
+												: "28"))))
 						+ "/switch.txt");
 		assertSnapshot(RecordPatternsTarget.class, "nestedRecordPattern",
 				(!isJDKCompiler ? "ecj" : "21") + "/nested.txt");

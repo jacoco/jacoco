@@ -29,6 +29,8 @@ public class RecordPatternFilterTest extends FilterTestBase {
 				"snapshots/RecordPatternsTarget/23/instanceof.txt");
 		assertSnapshot(filter,
 				"snapshots/RecordPatternsTarget/26/instanceof.txt");
+		assertSnapshot(filter,
+				"snapshots/RecordPatternsTarget/28/instanceof.txt");
 	}
 
 	@Test
@@ -38,6 +40,7 @@ public class RecordPatternFilterTest extends FilterTestBase {
 		assertSnapshot(filter, "snapshots/RecordPatternsTarget/21/switch.txt");
 		assertSnapshot(filter, "snapshots/RecordPatternsTarget/23/switch.txt");
 		assertSnapshot(filter, "snapshots/RecordPatternsTarget/26/switch.txt");
+		assertSnapshot(filter, "snapshots/RecordPatternsTarget/28/switch.txt");
 	}
 
 }
