@@ -12,16 +12,23 @@
  *******************************************************************************/
 package org.jacoco.core.test.validation.kotlin;
 
-import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.kotlin.targets.KotlinDataClassTarget;
+import org.junit.Test;
 
 /**
  * Test of <code>data class</code>es.
  */
-public class KotlinDataClassTest extends ValidationTestBase {
+public class KotlinDataClassTest extends KotlinValidationTestBase {
 
 	public KotlinDataClassTest() {
 		super(KotlinDataClassTarget.class);
+	}
+
+	/** Starting from {@link #KOTLIN_2_0} */
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinDataClassTarget.DataClass.class, "hashCode",
+				"hashCode.txt", KOTLIN_2_0);
 	}
 
 }
