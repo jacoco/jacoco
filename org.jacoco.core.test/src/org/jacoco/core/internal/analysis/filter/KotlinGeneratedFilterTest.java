@@ -26,6 +26,30 @@ public class KotlinGeneratedFilterTest extends FilterTestBase {
 	private final IFilter filter = new KotlinGeneratedFilter();
 
 	@Test
+	public void should_filter_JvmOverloads() {
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.4/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.4/constructor1.txt");
+
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/constructor1.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/function1.txt");
+
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/constructor1.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/function0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/function1.txt");
+	}
+
+	@Test
 	public void testNoLinesForKotlinWithDebug() {
 		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION, 0,
 				"hashCode", "()I", null, null);
@@ -86,21 +110,10 @@ public class KotlinGeneratedFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_instructions_without_line_numbers() {
-		context.sourceFileName = "Example.kt";
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION, 0,
-				"f", "()V", null, null);
-		m.visitInsn(Opcodes.ICONST_0);
-		final Range range1 = new Range(m.instructions.getLast(),
-				m.instructions.getLast());
-		m.visitVarInsn(Opcodes.ISTORE, 1);
-		final Range range2 = new Range(m.instructions.getLast(),
-				m.instructions.getLast());
-		m.visitLineNumber(1, new Label());
-		m.visitInsn(Opcodes.RETURN);
-
-		filter.filter(m, context, output);
-
-		assertIgnored(m, range1, range2);
+		assertSnapshot(filter,
+				"snapshots/KotlinInlineTargetKt/1.4/inlined.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinInlineTargetKt/1.5/inlined.txt");
 	}
 
 }
