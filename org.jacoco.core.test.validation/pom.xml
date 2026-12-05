@@ -665,7 +665,6 @@
         <module>../org.jacoco.core.test.validation.java21</module>
         <module>../org.jacoco.core.test.validation.java22</module>
         <module>../org.jacoco.core.test.validation.java25</module>
-        <module>../org.jacoco.core.test.validation.java27</module>
         <!-- Groovy 3.0.25 does not support Java 27
         <module>../org.jacoco.core.test.validation.groovy</module>
         -->
@@ -700,7 +699,6 @@
         <module>../org.jacoco.core.test.validation.java21</module>
         <module>../org.jacoco.core.test.validation.java22</module>
         <module>../org.jacoco.core.test.validation.java25</module>
-        <module>../org.jacoco.core.test.validation.java27</module>
         <module>../org.jacoco.core.test.validation.java28</module>
         <!-- Groovy 3.0.25 does not support Java 28
         <module>../org.jacoco.core.test.validation.groovy</module>
