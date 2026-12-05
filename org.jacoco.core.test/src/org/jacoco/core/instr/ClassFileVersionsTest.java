@@ -210,6 +210,11 @@ public class ClassFileVersionsTest {
 		testVersion(V27 + 1, true);
 	}
 
+	@Test
+	public void test_29() throws IOException {
+		testVersion(V27 + 2, true);
+	}
+
 	private void testVersion(int version, boolean frames) throws IOException {
 		final byte[] original = createClass(version, frames);
 

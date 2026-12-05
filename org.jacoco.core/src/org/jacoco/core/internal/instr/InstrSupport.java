@@ -273,7 +273,8 @@ public final class InstrSupport {
 	 */
 	public static ClassReader classReaderFor(final byte[] b) {
 		final int originalVersion = getMajorVersion(b);
-		if (originalVersion == Opcodes.V27 + 1) {
+		if (originalVersion == Opcodes.V27 + 1
+				|| originalVersion == Opcodes.V27 + 2) {
 			// temporarily downgrade version to bypass check in ASM
 			setMajorVersion(Opcodes.V27, b);
 		}

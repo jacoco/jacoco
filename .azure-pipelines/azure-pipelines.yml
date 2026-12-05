@@ -10,6 +10,8 @@ jobs:
         JDK_VERSION: 7
       JDK_28:
         JDK_VERSION: 28
+      JDK_29:
+        JDK_VERSION: 29
   pool:
     vmImage: 'ubuntu-24.04'
   steps:
