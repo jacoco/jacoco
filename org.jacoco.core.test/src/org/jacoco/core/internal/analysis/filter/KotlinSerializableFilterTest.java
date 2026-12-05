@@ -32,17 +32,11 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_synthetic_writeSelf_method() {
-		final MethodNode m = new MethodNode(
+		assertSnapshot(filter,
 				Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC
 						| Opcodes.ACC_SYNTHETIC,
-				"write$Self$module_name",
-				"(Lpkg$Example;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V",
-				null, null);
-		m.visitInsn(Opcodes.NOP);
-
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+				"write$Self$module_name", "()V",
+				"snapshots/KotlinSerializableTarget/write_self.txt");
 	}
 
 	/**
@@ -53,15 +47,10 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_synthetic_constructor() {
-		final MethodNode m = new MethodNode(
-				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC, "<init>",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC,
+				"<init>",
 				"(ILjava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V",
-				null, null);
-		m.visitInsn(Opcodes.NOP);
-
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+				"snapshots/KotlinSerializableTarget/constructor.txt");
 	}
 
 	/**
@@ -75,27 +64,14 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_generated_serializer_method() {
 		context.className = "Example$Companion";
-
 		final MethodNode initMethod = new MethodNode(Opcodes.ACC_PRIVATE,
 				"<init>", "()V", null, null);
 		// no line numbers
 		filter.filter(initMethod, context, output);
 
-		final MethodNode m = new MethodNode(
-				Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "serializer",
+		assertSnapshot(filter, "serializer",
 				"()Lkotlinx/serialization/KSerializer;",
-				"()Lkotlinx/serialization/KSerializer<LExample;>;", null);
-		final Label label0 = new Label();
-		m.visitLabel(label0);
-		m.visitLineNumber(1, label0);
-		m.visitFieldInsn(Opcodes.GETSTATIC, "Example$$serializer", "INSTANCE",
-				"LExample$$serializer;");
-		m.visitTypeInsn(Opcodes.CHECKCAST, "kotlinx/serialization/KSerializer");
-		m.visitInsn(Opcodes.ARETURN);
-
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+				"snapshots/KotlinSerializableTarget/serializer.txt");
 	}
 
 	/**
@@ -195,24 +171,20 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_generated_serializer_method_in_objects_and_companions_of_enum_and_sealed_class() {
-		context.className = "Example";
-
-		final MethodNode m = new MethodNode(
-				Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "serializer",
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableObjectTarget$Example";
+		assertSnapshot(filter, "serializer",
 				"()Lkotlinx/serialization/KSerializer;",
-				"()Lkotlinx/serialization/KSerializer<LExample;>;", null);
-		final Label label0 = new Label();
-		m.visitLabel(label0);
-		m.visitLineNumber(1, label0);
-		m.visitVarInsn(Opcodes.ALOAD, 0);
-		m.visitMethodInsn(Opcodes.INVOKESPECIAL, "Example",
-				"get$cachedSerializer", "()Lkotlinx/serialization/KSerializer;",
-				false);
-		m.visitInsn(Opcodes.ARETURN);
+				"snapshots/KotlinSerializableObjectTarget/serializer.txt");
 
-		filter.filter(m, context, output);
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableEnumTarget$E$Companion";
+		assertSnapshot(filter, "serializer",
+				"()Lkotlinx/serialization/KSerializer;",
+				"snapshots/KotlinSerializableEnumTarget/serializer.txt");
 
-		assertMethodIgnored(m);
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableSealedTarget$Sealed$Companion";
+		assertSnapshot(filter, "serializer",
+				"()Lkotlinx/serialization/KSerializer;",
+				"snapshots/KotlinSerializableSealedTarget/serializer.txt");
 	}
 
 	/**
@@ -239,17 +211,22 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_synthetic_get_cachedSerializer_method() {
-		context.className = "Example";
-
-		MethodNode m = new MethodNode(
+		assertSnapshot(filter,
 				Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC,
 				"get$cachedSerializer", "()Lkotlinx/serialization/KSerializer;",
-				null, null);
-		m.visitInsn(Opcodes.NOP);
+				"snapshots/KotlinSerializableObjectTarget/cached_serializer.txt");
 
-		filter.filter(m, context, output);
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableEnumTarget$E$Companion";
+		assertSnapshot(filter,
+				Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC,
+				"get$cachedSerializer", "()Lkotlinx/serialization/KSerializer;",
+				"snapshots/KotlinSerializableEnumTarget/cached_serializer.txt");
 
-		assertMethodIgnored(m);
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableSealedTarget$Sealed$Companion";
+		assertSnapshot(filter,
+				Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC,
+				"get$cachedSerializer", "()Lkotlinx/serialization/KSerializer;",
+				"snapshots/KotlinSerializableSealedTarget/cached_serializer.txt");
 	}
 
 	/**
@@ -280,18 +257,18 @@ public class KotlinSerializableFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_synthetic_lazy_cachedSerializer() {
-		context.className = "Example";
-
-		final MethodNode m = new MethodNode(
+		assertSnapshot(filter,
 				Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC
 						| Opcodes.ACC_SYNTHETIC,
 				"_init_$_anonymous_", "()Lkotlinx/serialization/KSerializer;",
-				null, null);
-		m.visitInsn(Opcodes.NOP);
+				"snapshots/KotlinSerializableObjectTarget/init.txt");
 
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+		context.className = "org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableEnumTarget$E";
+		assertSnapshot(filter,
+				Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC
+						| Opcodes.ACC_SYNTHETIC,
+				"_init_$_anonymous_", "()Lkotlinx/serialization/KSerializer;",
+				"snapshots/KotlinSerializableEnumTarget/init.txt");
 	}
 
 	/**

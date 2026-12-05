@@ -40,4 +40,16 @@ public class KotlinSerializableTest extends ValidationTestBase {
 				/* main + 3 constructors + 3 getters + 1 method in companion */8);
 	}
 
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinSerializableTarget.Example.Companion.class,
+				"serializer", "serializer.txt");
+		assertSnapshot(KotlinSerializableTarget.Example.class,
+				"write\\$Self\\$org_jacoco_core_test_validation_kotlin",
+				"write_self.txt");
+		assertSnapshot(KotlinSerializableTarget.Example.class,
+				"<init>\\(ILjava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;\\)V",
+				"constructor.txt");
+	}
+
 }

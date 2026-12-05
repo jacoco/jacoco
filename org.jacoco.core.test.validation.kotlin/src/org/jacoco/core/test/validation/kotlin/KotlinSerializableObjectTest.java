@@ -30,4 +30,17 @@ public class KotlinSerializableObjectTest extends ValidationTestBase {
 		assertMethodCount(/* main + static initializer */2);
 	}
 
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinSerializableObjectTarget.Example.class,
+				"_init_\\$_anonymous_", //
+				"init.txt");
+		assertSnapshot(KotlinSerializableObjectTarget.Example.class,
+				"serializer", //
+				"serializer.txt");
+		assertSnapshot(KotlinSerializableObjectTarget.Example.class,
+				"get\\$cachedSerializer", //
+				"cached_serializer.txt");
+	}
+
 }

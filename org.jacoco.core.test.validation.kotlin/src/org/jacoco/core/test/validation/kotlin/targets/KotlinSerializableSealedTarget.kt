@@ -20,7 +20,7 @@ import kotlinx.serialization.Serializable
 object KotlinSerializableSealedTarget {
 
     @Serializable // assertFullyCovered()
-    private sealed class Sealed { // assertEmpty()
+    sealed class Sealed { // assertEmpty()
         @Serializable // assertFullyCovered()
         data class A( // assertFullyCovered()
             val data: String // assertFullyCovered()
