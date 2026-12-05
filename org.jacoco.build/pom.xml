@@ -324,6 +324,9 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>${maven-compiler-plugin.version}</version>
+          <configuration>
+            <release>${maven.compiler.target}</release>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -1092,6 +1095,21 @@
         -->
         <maven-surefire-plugin.version>2.19.1</maven-surefire-plugin.version>
       </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration combine.self="override">
+              <!--
+              javac 5 does not support "release" option,
+              and conversion of "release" option into "source" and "target"
+              requires at least maven-compiler version 3.13.0
+              -->
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
     </profile>
 
     <profile>
