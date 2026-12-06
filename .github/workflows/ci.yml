@@ -35,6 +35,7 @@ jobs:
           - { jdk: 23, distribution: 'zulu' }
           - { jdk: 24, distribution: 'zulu' }
           - { jdk: 24, distribution: 'zulu' }
+          - { jdk: 25, distribution: 'temurin' }
           - { jdk: 25, distribution: 'temurin', ecj: true }
           - { jdk: 26, distribution: 'zulu' }
           - { jdk: 27, distribution: 'zulu' }
