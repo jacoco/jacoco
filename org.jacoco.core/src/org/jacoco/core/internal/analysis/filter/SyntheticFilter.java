@@ -37,7 +37,8 @@ final class SyntheticFilter implements IFilter {
 		}
 
 		if (isScalaClass(context)) {
-			if (methodNode.name.startsWith("$anonfun$")) {
+			if (methodNode.name.startsWith("$anonfun$")
+					|| methodNode.name.contains("$$anonfun$")) {
 				return;
 			}
 		}
