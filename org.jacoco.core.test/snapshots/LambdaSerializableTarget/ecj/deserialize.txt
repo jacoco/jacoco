@@ -2,8 +2,6 @@
     ALOAD 0
     INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodName ()Ljava/lang/String;
     ASTORE 1
-    ICONST_M1
-    ISTORE 2
     ALOAD 1
     INVOKEVIRTUAL java/lang/String.hashCode ()I
     LOOKUPSWITCH
@@ -14,55 +12,10 @@
     LDC "lambda$0"
     INVOKEVIRTUAL java/lang/String.equals (Ljava/lang/Object;)Z
     IFEQ L2
-    ICONST_0
-    ISTORE 2
-   L2
-    ILOAD 2
-    LOOKUPSWITCH
-      0: L3
-      default: L4
-   L3
     ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodKind ()I
-    BIPUSH 6
-    IF_ICMPNE L4
-    ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceClass ()Ljava/lang/String;
-    LDC "org/jacoco/core/test/validation/targets/Stubs$SerializableRunnable"
-    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
-    IFEQ L4
-    ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceMethodName ()Ljava/lang/String;
-    LDC "run"
-    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
-    IFEQ L4
-    ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceMethodSignature ()Ljava/lang/String;
-    LDC "()V"
-    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
-    IFEQ L4
-    ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplClass ()Ljava/lang/String;
-    LDC "org/jacoco/core/test/validation/java8/targets/LambdaSerializableTarget"
-    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
-    IFEQ L4
-    ALOAD 0
-    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodSignature ()Ljava/lang/String;
-    LDC "()V"
-    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
-    IFEQ L4
-    INVOKEDYNAMIC run()Lorg/jacoco/core/test/validation/targets/Stubs$SerializableRunnable; [
-      // handle kind 0x6 : INVOKESTATIC
-      java/lang/invoke/LambdaMetafactory.altMetafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
-      // arguments:
-      ()V,
-      // handle kind 0x6 : INVOKESTATIC
-      org/jacoco/core/test/validation/java8/targets/LambdaSerializableTarget.lambda$0()V,
-      ()V,
-      1
-    ]
+    INVOKESTATIC org/jacoco/core/test/validation/java8/targets/LambdaSerializableTarget.$deserializeLambda$$lambda$0 (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
     ARETURN
-   L4
+   L2
     NEW java/lang/IllegalArgumentException
     DUP
     LDC "Invalid lambda deserialization"
@@ -70,4 +23,4 @@
     ATHROW
     LINENUMBER 5 L_method_start
     MAXSTACK = 3
-    MAXLOCALS = 3
+    MAXLOCALS = 2

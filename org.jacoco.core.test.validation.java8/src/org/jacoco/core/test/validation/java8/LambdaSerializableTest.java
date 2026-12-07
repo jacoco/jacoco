@@ -55,7 +55,12 @@ public class LambdaSerializableTest extends ValidationTestBase {
 				: JavaVersion.current().isBefore("27") ? "8" : "27";
 		assertSnapshot(LambdaSerializableTarget.class,
 				"\\$deserializeLambda\\$", version + "/deserialize.txt");
-		if (isJDKCompiler && !JavaVersion.current().isBefore("27")) {
+		if (!isJDKCompiler) {
+			// since ECJ 3.47.0
+			assertSnapshot(LambdaSerializableTarget.class,
+					"\\$deserializeLambda\\$\\$lambda\\$0",
+					version + "/deserialize_lambda.txt");
+		} else if (!JavaVersion.current().isBefore("27")) {
 			assertSnapshot(LambdaSerializableTarget.class,
 					"\\$deserializeLambda\\$\\$lambda\\$main\\$a06155df\\$1",
 					version + "/deserialize_lambda.txt");
