@@ -1,0 +1,8 @@
+   L_method_start
+    ALOAD 0
+    INVOKESPECIAL java/lang/Object.<init> ()V
+    RETURN
+   L_method_end
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1; L_method_start L_method_end 0
+    MAXSTACK = 1
+    MAXLOCALS = 1

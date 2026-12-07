@@ -1,0 +1,11 @@
+   L_method_start
+    LDC "exec"
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
+   L1
+    RETURN
+   L_method_end
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1; L_method_start L_method_end 0
+    LINENUMBER 5 L_method_start
+    LINENUMBER 6 L1
+    MAXSTACK = 1
+    MAXLOCALS = 1

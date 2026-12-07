@@ -23,14 +23,14 @@ object KotlinLambdaExpressionsNonIndyTarget {
     fun main(args: Array<String>) {
 
         exec @JvmSerializableLambda { // assertFullyCovered()
-            nop() // assertFullyCovered()
+            nop("exec") // assertFullyCovered()
         } // assertFullyCovered()
 
         noexec @JvmSerializableLambda { // assertFullyCovered()
-            nop() // assertNotCovered()
+            nop("no exec") // assertNotCovered()
         } // assertNotCovered()
 
-        noexec @JvmSerializableLambda { nop() } // assertPartlyCovered()
+        noexec @JvmSerializableLambda { nop("no exec") } // assertPartlyCovered()
 
     }
 
