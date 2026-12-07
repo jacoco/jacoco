@@ -1,0 +1,38 @@
+   L_method_start
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodName ()Ljava/lang/String;
+    ASTORE 1
+    ICONST_M1
+    ISTORE 2
+    ALOAD 1
+    INVOKEVIRTUAL java/lang/String.hashCode ()I
+    LOOKUPSWITCH
+      -1596734585: L1
+      default: L2
+   L1
+    ALOAD 1
+    LDC "lambda$main$a06155df$1"
+    INVOKEVIRTUAL java/lang/String.equals (Ljava/lang/Object;)Z
+    IFEQ L2
+    ICONST_0
+    ISTORE 2
+   L2
+    ILOAD 2
+    LOOKUPSWITCH
+      0: L3
+      default: L4
+   L3
+    ALOAD 0
+    INVOKESTATIC org/jacoco/core/test/validation/java8/targets/LambdaSerializableTarget.$deserializeLambda$$lambda$main$a06155df$1 (Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+    ARETURN
+   L4
+    NEW java/lang/IllegalArgumentException
+    DUP
+    LDC "Invalid lambda deserialization"
+    INVOKESPECIAL java/lang/IllegalArgumentException.<init> (Ljava/lang/String;)V
+    ATHROW
+   L_method_end
+    LOCALVARIABLE lambda Ljava/lang/invoke/SerializedLambda; L_method_start L_method_end 0
+    LINENUMBER 5 L_method_start
+    MAXSTACK = 3
+    MAXLOCALS = 3

@@ -17,6 +17,7 @@ import static org.junit.Assert.assertTrue;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 
+import org.jacoco.core.test.validation.JavaVersion;
 import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.java8.targets.LambdaSerializableTarget;
 import org.junit.Test;
@@ -46,6 +47,19 @@ public class LambdaSerializableTest extends ValidationTestBase {
 	@Test
 	public void test_method_count() {
 		assertMethodCount(/* constructor + main + lambda */ 3);
+	}
+
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		final String version = !isJDKCompiler ? "ecj"
+				: JavaVersion.current().isBefore("27") ? "8" : "27";
+		assertSnapshot(LambdaSerializableTarget.class,
+				"\\$deserializeLambda\\$", version + "/deserialize.txt");
+		if (isJDKCompiler && !JavaVersion.current().isBefore("27")) {
+			assertSnapshot(LambdaSerializableTarget.class,
+					"\\$deserializeLambda\\$\\$lambda\\$main\\$a06155df\\$1",
+					version + "/deserialize_lambda.txt");
+		}
 	}
 
 }
