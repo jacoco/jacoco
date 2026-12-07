@@ -1,0 +1,9 @@
+   L_method_start
+    LDC "exec"
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
+   L_method_end
+    RETURN
+    LINENUMBER 5 L_method_start
+    LINENUMBER 6 L_method_end
+    MAXSTACK = 1
+    MAXLOCALS = 0

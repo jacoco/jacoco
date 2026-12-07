@@ -1,0 +1,48 @@
+  @Lkotlin/jvm/JvmStatic;()
+   L_method_start
+    ALOAD 0
+    LDC "args"
+    INVOKESTATIC kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+   L1
+    INVOKEDYNAMIC run()Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsTarget.main$lambda$0()V,
+      ()V
+    ]
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.exec (Ljava/lang/Runnable;)V
+   L2
+    INVOKEDYNAMIC run()Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsTarget.main$lambda$1()V,
+      ()V
+    ]
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.noexec (Ljava/lang/Runnable;)V
+   L3
+    INVOKEDYNAMIC run()Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsTarget.main$lambda$2()V,
+      ()V
+    ]
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.noexec (Ljava/lang/Runnable;)V
+   L4
+    RETURN
+   L_method_end
+    LOCALVARIABLE args [Ljava/lang/String; L_method_start L_method_end 0
+    LINENUMBER 5 L1
+    LINENUMBER 9 L2
+    LINENUMBER 13 L3
+    LINENUMBER 15 L4
+    MAXSTACK = 2
+    MAXLOCALS = 1

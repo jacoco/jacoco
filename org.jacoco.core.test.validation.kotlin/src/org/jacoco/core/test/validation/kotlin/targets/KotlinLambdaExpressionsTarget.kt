@@ -23,14 +23,14 @@ object KotlinLambdaExpressionsTarget {
     fun main(args: Array<String>) {
 
         exec { // assertFullyCovered()
-            nop() // assertFullyCovered()
+            nop("exec") // assertFullyCovered()
         } // assertFullyCovered()
 
         noexec { // assertFullyCovered()
-            nop() // assertNotCovered()
+            nop("no exec") // assertNotCovered()
         } // assertNotCovered()
 
-        noexec { nop() } // assertPartlyCovered()
+        noexec { nop("no exec") } // assertPartlyCovered()
 
     }
 
