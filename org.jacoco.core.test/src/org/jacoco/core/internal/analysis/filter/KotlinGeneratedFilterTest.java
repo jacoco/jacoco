@@ -26,6 +26,48 @@ public class KotlinGeneratedFilterTest extends FilterTestBase {
 	private final IFilter filter = new KotlinGeneratedFilter();
 
 	@Test
+	public void should_filter_deserializeLambda() {
+		assertSnapshot(filter,
+				"snapshots/KotlinLambdaSerializableTarget/2.0/deserialize.txt");
+	}
+
+	@Test
+	public void should_filter_non_indy_lambda_expressions() {
+		assertSnapshot(filter,
+				"snapshots/KotlinLambdaExpressionsNonIndyTarget/2.0/clinit.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinLambdaExpressionsNonIndyTarget/2.0/init.txt");
+	}
+
+	/**
+	 * @see KotlinJvmOverloadsFilterTest#should_filter_generated_constructors()
+	 * @see KotlinJvmOverloadsFilterTest#should_filter_generated_functions()
+	 */
+	@Test
+	public void should_filter_JvmOverloads() {
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.4/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.4/constructor1.txt");
+
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/constructor1.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/1.5/function1.txt");
+
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/constructor0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/constructor1.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/function0.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinJvmOverloadsTarget/2.2/function1.txt");
+	}
+
+	@Test
 	public void testNoLinesForKotlinWithDebug() {
 		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION, 0,
 				"hashCode", "()I", null, null);

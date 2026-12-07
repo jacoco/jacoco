@@ -1,7 +1,9 @@
     NEW org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1
+// previous instruction starts ignore range 0
     DUP
     INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1.<init> ()V
     PUTSTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1.INSTANCE : Lorg/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1;
     RETURN
+// previous instruction ends ignore range 0
     MAXSTACK = 2
     MAXLOCALS = 0
