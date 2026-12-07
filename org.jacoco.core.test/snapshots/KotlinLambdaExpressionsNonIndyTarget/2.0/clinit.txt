@@ -1,0 +1,7 @@
+    NEW org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1
+    DUP
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1.<init> ()V
+    PUTSTATIC org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1.INSTANCE : Lorg/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1;
+    RETURN
+    MAXSTACK = 2
+    MAXLOCALS = 0
