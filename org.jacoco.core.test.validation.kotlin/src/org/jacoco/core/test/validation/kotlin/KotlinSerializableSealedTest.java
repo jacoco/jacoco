@@ -40,4 +40,12 @@ public class KotlinSerializableSealedTest extends ValidationTestBase {
 				/* main + static initializer + constructor + getter */4);
 	}
 
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinSerializableSealedTarget.Sealed.Companion.class,
+				"serializer", "serializer.txt");
+		assertSnapshot(KotlinSerializableSealedTarget.Sealed.Companion.class,
+				"get\\$cachedSerializer", "cached_serializer.txt");
+	}
+
 }

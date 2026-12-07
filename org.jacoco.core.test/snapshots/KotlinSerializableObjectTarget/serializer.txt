@@ -1,0 +1,12 @@
+  @Lorg/jetbrains/annotations/NotNull;() // invisible
+   L0
+// previous instruction starts ignore range 0
+    LINENUMBER 5 L0
+    ALOAD 0
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinSerializableObjectTarget$Example.get$cachedSerializer ()Lkotlinx/serialization/KSerializer;
+    ARETURN
+   L1
+// previous instruction ends ignore range 0
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSerializableObjectTarget$Example; L0 L1 0
+    MAXSTACK = 1
+    MAXLOCALS = 1

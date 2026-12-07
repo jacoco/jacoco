@@ -30,4 +30,17 @@ public class KotlinSerializableEnumTest extends ValidationTestBase {
 		assertMethodCount(/* main + static initializer */2);
 	}
 
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinSerializableEnumTarget.E.class,
+				"_init_\\$_anonymous_", //
+				"init.txt");
+		assertSnapshot(KotlinSerializableEnumTarget.E.Companion.class,
+				"serializer", //
+				"serializer.txt");
+		assertSnapshot(KotlinSerializableEnumTarget.E.Companion.class,
+				"get\\$cachedSerializer", //
+				"cached_serializer.txt");
+	}
+
 }
