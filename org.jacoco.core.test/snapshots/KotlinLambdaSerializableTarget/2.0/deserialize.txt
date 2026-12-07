@@ -1,0 +1,57 @@
+   L_method_start
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodName ()Ljava/lang/String;
+    LDC "main$lambda$0"
+    INVOKESTATIC kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+    IFEQ L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodKind ()I
+    BIPUSH 6
+    IF_ICMPNE L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceClass ()Ljava/lang/String;
+    LDC "org/jacoco/core/test/validation/targets/Stubs$SerializableRunnable"
+    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
+    IFEQ L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceMethodName ()Ljava/lang/String;
+    LDC "run"
+    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
+    IFEQ L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getFunctionalInterfaceMethodSignature ()Ljava/lang/String;
+    LDC "()V"
+    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
+    IFEQ L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplClass ()Ljava/lang/String;
+    LDC "org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaSerializableTarget"
+    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
+    IFEQ L1
+    ALOAD 0
+    INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodSignature ()Ljava/lang/String;
+    LDC "()V"
+    INVOKEVIRTUAL java/lang/Object.equals (Ljava/lang/Object;)Z
+    IFEQ L1
+    INVOKEDYNAMIC run()Lorg/jacoco/core/test/validation/targets/Stubs$SerializableRunnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.altMetafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/kotlin/targets/KotlinLambdaSerializableTarget.main$lambda$0()V,
+      ()V,
+      1
+    ]
+    ARETURN
+   L1
+    NEW java/lang/IllegalArgumentException
+    DUP
+    LDC "Invalid lambda deserialization"
+    INVOKESPECIAL java/lang/IllegalArgumentException.<init> (Ljava/lang/String;)V
+    CHECKCAST java/lang/Throwable
+    ATHROW
+   L_method_end
+    LOCALVARIABLE lambda Ljava/lang/invoke/SerializedLambda; L_method_start L_method_end 0
+    MAXSTACK = 3
+    MAXLOCALS = 1

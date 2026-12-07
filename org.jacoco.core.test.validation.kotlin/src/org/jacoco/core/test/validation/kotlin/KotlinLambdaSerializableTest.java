@@ -18,14 +18,13 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashSet;
 
-import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.kotlin.targets.KotlinLambdaSerializableTarget;
 import org.junit.Test;
 
 /**
  * Test of code coverage in {@link KotlinLambdaSerializableTarget}.
  */
-public class KotlinLambdaSerializableTest extends ValidationTestBase {
+public class KotlinLambdaSerializableTest extends KotlinValidationTestBase {
 
 	public KotlinLambdaSerializableTest() {
 		super(KotlinLambdaSerializableTarget.class);
@@ -47,6 +46,13 @@ public class KotlinLambdaSerializableTest extends ValidationTestBase {
 	@Test
 	public void test_method_count() {
 		assertMethodCount(/* main + lambda */ 2);
+	}
+
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinLambdaSerializableTarget.class,
+				"\\$deserializeLambda\\$", "deserialize.txt", //
+				KOTLIN_2_0);
 	}
 
 }
