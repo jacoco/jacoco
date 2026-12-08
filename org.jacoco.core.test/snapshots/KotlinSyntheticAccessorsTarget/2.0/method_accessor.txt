@@ -1,0 +1,10 @@
+   L_method_start
+    ALOAD 0
+   L1
+    INVOKESPECIAL org/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer.getX ()I
+    IRETURN
+   L_method_end
+    LOCALVARIABLE $this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer; L_method_start L_method_end 0
+    LINENUMBER 5 L1
+    MAXSTACK = 1
+    MAXLOCALS = 1

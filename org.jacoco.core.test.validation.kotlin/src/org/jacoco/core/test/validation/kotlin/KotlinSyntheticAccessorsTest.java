@@ -18,14 +18,13 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashSet;
 
-import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.kotlin.targets.KotlinSyntheticAccessorsTarget;
 import org.junit.Test;
 
 /**
  * Test of code coverage in {@link KotlinSyntheticAccessorsTarget}.
  */
-public class KotlinSyntheticAccessorsTest extends ValidationTestBase {
+public class KotlinSyntheticAccessorsTest extends KotlinValidationTestBase {
 
 	public KotlinSyntheticAccessorsTest() {
 		super(KotlinSyntheticAccessorsTarget.class);
@@ -49,6 +48,24 @@ public class KotlinSyntheticAccessorsTest extends ValidationTestBase {
 	@Test
 	public void test_method_count() {
 		assertMethodCount(/* main + 2 in Outer + 2 in Inner */ 5);
+	}
+
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
+				"access\\$getX\\$p", "property_getter.txt", //
+				KOTLIN_2_0);
+		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
+				"access\\$setX\\$p", "property_setter.txt", //
+				KOTLIN_2_0);
+		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
+				"access\\$getX", "method_accessor.txt", //
+				KOTLIN_2_0);
+		assertSnapshot(
+				Class.forName(
+						KotlinSyntheticAccessorsTarget.Outer.class.getName()
+								+ "$Inner"),
+				"accessOuter", "access.txt", KOTLIN_2_0);
 	}
 
 }
