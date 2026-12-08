@@ -50,22 +50,24 @@ public class KotlinSyntheticAccessorsTest extends KotlinValidationTestBase {
 		assertMethodCount(/* main + 2 in Outer + 2 in Inner */ 5);
 	}
 
+	/** Starting from {@link #KOTLIN_1_4} */
 	@Test
 	public void bytecodeSnapshots() throws Exception {
 		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
 				"access\\$getX\\$p", "property_getter.txt", //
-				KOTLIN_2_0);
+				KOTLIN_1_4);
 		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
 				"access\\$setX\\$p", "property_setter.txt", //
-				KOTLIN_2_0);
+				KOTLIN_1_4);
 		assertSnapshot(KotlinSyntheticAccessorsTarget.Outer.class,
 				"access\\$getX", "method_accessor.txt", //
-				KOTLIN_2_0);
+				KOTLIN_1_5, KOTLIN_1_4);
 		assertSnapshot(
 				Class.forName(
 						KotlinSyntheticAccessorsTarget.Outer.class.getName()
 								+ "$Inner"),
-				"accessOuter", "access.txt", KOTLIN_2_0);
+				"accessOuter", "access.txt", //
+				KOTLIN_2_0, KOTLIN_1_5, KOTLIN_1_4);
 	}
 
 }
