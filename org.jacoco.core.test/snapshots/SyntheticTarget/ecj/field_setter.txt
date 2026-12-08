@@ -1,0 +1,7 @@
+   L_method_start
+    ILOAD 0
+    PUTSTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget.counter : I
+    RETURN
+    LINENUMBER 5 L_method_start
+    MAXSTACK = 1
+    MAXLOCALS = 1

@@ -1,0 +1,12 @@
+   L_method_start
+    INVOKESTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget.access$100 ()I
+    ICONST_2
+    IADD
+    INVOKESTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget.access$102 (I)I
+    POP
+   L1
+    RETURN
+    LINENUMBER 5 L_method_start
+    LINENUMBER 6 L1
+    MAXSTACK = 2
+    MAXLOCALS = 0
