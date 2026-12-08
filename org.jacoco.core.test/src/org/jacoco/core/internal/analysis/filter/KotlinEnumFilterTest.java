@@ -26,9 +26,11 @@ public class KotlinEnumFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter() {
 		context.superClassName = "java/lang/Enum";
-		assertSnapshot(filter, "getEntries", "()Lkotlin/enums/EnumEntries;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+				"getEntries", "()Lkotlin/enums/EnumEntries;",
 				"snapshots/KotlinEnumTarget/2.0/entries.txt");
-		assertSnapshot(filter, "getEntries", "()Lkotlin/enums/EnumEntries;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+				"getEntries", "()Lkotlin/enums/EnumEntries;",
 				"snapshots/KotlinEnumTarget/2.2/entries.txt");
 	}
 

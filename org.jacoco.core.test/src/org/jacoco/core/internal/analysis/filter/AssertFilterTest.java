@@ -29,7 +29,7 @@ public class AssertFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_static_initializer() {
 		context.className = "org/jacoco/core/test/validation/java5/targets/AssertTarget";
-		assertSnapshot(filter, "<clinit>", "()V",
+		assertSnapshot(filter, Opcodes.ACC_STATIC, "<clinit>", "()V",
 				"snapshots/AssertTarget/clinit.txt");
 	}
 
