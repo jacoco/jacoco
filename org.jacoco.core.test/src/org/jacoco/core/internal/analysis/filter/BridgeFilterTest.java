@@ -26,13 +26,14 @@ public class BridgeFilterTest extends FilterTestBase {
 
 	@Test
 	public void should_filter_bridge_methods() {
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION,
-				Opcodes.ACC_BRIDGE, "m", "()Ljava/lang/Object;", null, null);
-		m.visitInsn(Opcodes.NOP);
-
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"get", "()Ljava/lang/Object;",
+				"snapshots/SyntheticTarget/bridge.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"get", "()Ljava/lang/Object;",
+				"snapshots/SyntheticTarget/ecj/bridge.txt");
 	}
 
 	@Test
