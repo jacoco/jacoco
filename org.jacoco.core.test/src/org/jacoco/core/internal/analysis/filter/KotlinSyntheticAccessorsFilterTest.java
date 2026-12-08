@@ -61,16 +61,30 @@ public class KotlinSyntheticAccessorsFilterTest extends FilterTestBase {
 	 */
 	@Test
 	public void should_filter_synthetic_accessor_methods_in_Kotlin_classes() {
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION,
-				Opcodes.ACC_SYNTHETIC, "access$getX$p", "(Outer;)I", null,
-				null);
-		m.visitVarInsn(Opcodes.ALOAD, 0);
-		m.visitFieldInsn(Opcodes.GETFIELD, "Outer", "x", "I");
-		m.visitInsn(Opcodes.IRETURN);
-
-		filter.filter(m, context, output);
-
-		assertMethodIgnored(m);
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL
+						| Opcodes.ACC_SYNTHETIC,
+				"access$getX$p",
+				"(Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer;)I",
+				"snapshots/KotlinSyntheticAccessorsTarget/1.4/property_getter.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL
+						| Opcodes.ACC_SYNTHETIC,
+				"access$setX$p",
+				"(Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer;I)V",
+				"snapshots/KotlinSyntheticAccessorsTarget/1.4/property_setter.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL
+						| Opcodes.ACC_SYNTHETIC,
+				"access$getX",
+				"(Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer;)I",
+				"snapshots/KotlinSyntheticAccessorsTarget/1.4/method_accessor.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL
+						| Opcodes.ACC_SYNTHETIC,
+				"access$getX",
+				"(Lorg/jacoco/core/test/validation/kotlin/targets/KotlinSyntheticAccessorsTarget$Outer;)I",
+				"snapshots/KotlinSyntheticAccessorsTarget/1.5/method_accessor.txt");
 	}
 
 	@Test

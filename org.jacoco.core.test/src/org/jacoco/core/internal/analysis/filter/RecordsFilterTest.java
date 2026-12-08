@@ -28,20 +28,25 @@ public class RecordsFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_generated_toString_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "toString", "()Ljava/lang/String;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"toString", "()Ljava/lang/String;",
 				"snapshots/RecordsTarget/toString_without_fields.txt");
-		assertSnapshot(filter, "toString", "()Ljava/lang/String;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"toString", "()Ljava/lang/String;",
 				"snapshots/RecordsTarget/toString_with_fields.txt");
-		assertSnapshot(filter, "toString", "()Ljava/lang/String;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"toString", "()Ljava/lang/String;",
 				"snapshots/RecordsTarget/ecj/toString_without_fields.txt");
-		assertSnapshot(filter, "toString", "()Ljava/lang/String;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"toString", "()Ljava/lang/String;",
 				"snapshots/RecordsTarget/ecj/toString_with_fields.txt");
 	}
 
 	@Test
 	public void should_not_filter_custom_toString_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "toString", "()Ljava/lang/String;",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "toString",
+				"()Ljava/lang/String;",
 				"snapshots/RecordsTarget/toString_override.txt");
 	}
 
@@ -60,20 +65,24 @@ public class RecordsFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_generated_hashCode_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "hashCode", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"hashCode", "()I",
 				"snapshots/RecordsTarget/hashCode_without_fields.txt");
-		assertSnapshot(filter, "hashCode", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"hashCode", "()I",
 				"snapshots/RecordsTarget/hashCode_with_fields.txt");
-		assertSnapshot(filter, "hashCode", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"hashCode", "()I",
 				"snapshots/RecordsTarget/ecj/hashCode_without_fields.txt");
-		assertSnapshot(filter, "hashCode", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
+				"hashCode", "()I",
 				"snapshots/RecordsTarget/ecj/hashCode_with_fields.txt");
 	}
 
 	@Test
 	public void should_not_filter_custom_hashCode_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "hashCode", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "hashCode", "()I",
 				"snapshots/RecordsTarget/hashCode_override.txt");
 	}
 
@@ -92,20 +101,25 @@ public class RecordsFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_generated_equals_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "equals", "(Ljava/lang/Object;)Z",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "equals",
+				"(Ljava/lang/Object;)Z",
 				"snapshots/RecordsTarget/equals_without_fields.txt");
-		assertSnapshot(filter, "equals", "(Ljava/lang/Object;)Z",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "equals",
+				"(Ljava/lang/Object;)Z",
 				"snapshots/RecordsTarget/equals_with_fields.txt");
-		assertSnapshot(filter, "equals", "(Ljava/lang/Object;)Z",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "equals",
+				"(Ljava/lang/Object;)Z",
 				"snapshots/RecordsTarget/ecj/equals_without_fields.txt");
-		assertSnapshot(filter, "equals", "(Ljava/lang/Object;)Z",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, "equals",
+				"(Ljava/lang/Object;)Z",
 				"snapshots/RecordsTarget/ecj/equals_with_fields.txt");
 	}
 
 	@Test
 	public void should_not_filter_custom_equals_method() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "equals", "(Ljava/lang/Object;)Z",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "equals",
+				"(Ljava/lang/Object;)Z",
 				"snapshots/RecordsTarget/equals_override.txt");
 	}
 
@@ -141,10 +155,11 @@ public class RecordsFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_field_int() {
 		context.superClassName = "java/lang/Record";
-		assertSnapshot(filter, "x", "()I", "snapshots/RecordsTarget/get.txt");
-		assertSnapshot(filter, "x", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "x", "()I",
+				"snapshots/RecordsTarget/get.txt");
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "x", "()I",
 				"snapshots/RecordsTarget/get_override.txt");
-		assertSnapshot(filter, "x", "()I",
+		assertSnapshot(filter, Opcodes.ACC_PUBLIC, "x", "()I",
 				"snapshots/RecordsTarget/ecj/get.txt");
 	}
 
