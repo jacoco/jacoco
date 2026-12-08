@@ -1,8 +1,10 @@
    L_method_start
+// previous instruction starts ignore range 0
     ALOAD 0
     INVOKESPECIAL java/lang/Object.<init> ()V
     RETURN
    L_method_end
+// previous instruction ends ignore range 0
     LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinLambdaExpressionsNonIndyTarget$main$1; L_method_start L_method_end 0
     MAXSTACK = 1
     MAXLOCALS = 1

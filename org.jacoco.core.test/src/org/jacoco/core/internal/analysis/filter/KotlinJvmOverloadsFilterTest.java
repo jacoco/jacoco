@@ -24,6 +24,9 @@ public class KotlinJvmOverloadsFilterTest extends FilterTestBase {
 
 	private final KotlinJvmOverloadsFilter filter = new KotlinJvmOverloadsFilter();
 
+	/**
+	 * @see KotlinGeneratedFilterTest#should_filter_JvmOverloads()
+	 */
 	@Test
 	public void should_filter_generated_constructors() {
 		assertSnapshot(filter,
@@ -42,7 +45,8 @@ public class KotlinJvmOverloadsFilterTest extends FilterTestBase {
 	 * }
 	 * </pre>
 	 *
-	 * @see #should_not_filter_non_generated_functions()
+	 * @see KotlinGeneratedFilterTest#should_filter_JvmOverloads()
+	 * @see #should_not_filter_non_generated()
 	 */
 	@Test
 	public void should_filter_generated_functions() {

@@ -1,4 +1,5 @@
    L_method_start
+// previous instruction starts ignore range 0
     ALOAD 0
     INVOKEVIRTUAL java/lang/invoke/SerializedLambda.getImplMethodName ()Ljava/lang/String;
     LDC "main$lambda$0"
@@ -52,6 +53,7 @@
     CHECKCAST java/lang/Throwable
     ATHROW
    L_method_end
+// previous instruction ends ignore range 0
     LOCALVARIABLE lambda Ljava/lang/invoke/SerializedLambda; L_method_start L_method_end 0
     MAXSTACK = 3
     MAXLOCALS = 1
