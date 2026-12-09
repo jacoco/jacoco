@@ -24,6 +24,9 @@ public class BridgeFilterTest extends FilterTestBase {
 
 	private final BridgeFilter filter = new BridgeFilter();
 
+	/**
+	 * @see SyntheticFilterTest#should_filter_synthetic_bridges()
+	 */
 	@Test
 	public void should_filter_bridge_methods() {
 		assertSnapshot(filter,

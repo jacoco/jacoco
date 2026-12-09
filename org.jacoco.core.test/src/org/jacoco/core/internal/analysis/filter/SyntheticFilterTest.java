@@ -25,36 +25,63 @@ public class SyntheticFilterTest extends FilterTestBase {
 	private final SyntheticFilter filter = new SyntheticFilter();
 
 	@Test
-	public void testNonSynthetic() {
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION, 0,
-				"name", "()V", null, null);
-		m.visitInsn(Opcodes.NOP);
+	public void should_not_filter_non_synthetic_methods() {
+		assertSnapshot(filter, Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC, "inc",
+				"()V", "snapshots/SyntheticTarget/access.txt");
+	}
 
-		filter.filter(m, context, output);
+	/**
+	 * @see BridgeFilterTest#should_filter_bridge_methods()
+	 */
+	@Test
+	public void should_filter_synthetic_bridges() {
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"get", "()Ljava/lang/Object;",
+				"snapshots/SyntheticTarget/bridge.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"get", "()Ljava/lang/Object;",
+				"snapshots/SyntheticTarget/ecj/bridge.txt");
 
-		assertIgnored(m);
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"m", "()Ljava/lang/Object;",
+				"snapshots/KotlinBridgeTarget/1.4/bridge.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"m", "()Ljava/lang/Object;",
+				"snapshots/KotlinBridgeTarget/1.5/bridge.txt");
 	}
 
 	@Test
-	public void testSynthetic() {
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION,
-				Opcodes.ACC_SYNTHETIC, "name", "()V", null, null);
-		m.visitInsn(Opcodes.NOP);
+	public void should_filter_synthetic_accessors() {
+		assertSnapshot(filter, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC,
+				"inc", "()V", //
+				"snapshots/SyntheticTarget/method_accessor.txt");
 
-		filter.filter(m, context, output);
+		assertSnapshot(filter, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC,
+				"access$100", "()I",
+				"snapshots/SyntheticTarget/field_getter.txt");
+		assertSnapshot(filter, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC,
+				"access$1", "()I", //
+				"snapshots/SyntheticTarget/ecj/field_getter.txt");
 
-		assertMethodIgnored(m);
+		assertSnapshot(filter, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC,
+				"access$102", "(I)I",
+				"snapshots/SyntheticTarget/field_setter.txt");
+		assertSnapshot(filter, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC,
+				"access$2", "(I)V", //
+				"snapshots/SyntheticTarget/ecj/field_setter.txt");
 	}
 
 	@Test
-	public void testLambda() {
-		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION,
-				Opcodes.ACC_SYNTHETIC, "lambda$1", "()V", null, null);
-		m.visitInsn(Opcodes.NOP);
-
-		filter.filter(m, context, output);
-
-		assertIgnored(m);
+	public void should_not_filter_lambda_bodies() {
+		assertSnapshot(filter,
+				Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC
+						| Opcodes.ACC_SYNTHETIC,
+				"lambda$main$0", "()V",
+				"snapshots/LambdaExpressionsTarget/body.txt");
 	}
 
 	@Test

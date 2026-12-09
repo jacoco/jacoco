@@ -1,10 +1,12 @@
    L_method_start
+// previous instruction starts ignore range 0
+    LINENUMBER 5 L_method_start
     ILOAD 0
     DUP
     PUTSTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget.counter : I
     IRETURN
    L_method_end
+// previous instruction ends ignore range 0
     LOCALVARIABLE x0 I L_method_start L_method_end 0
-    LINENUMBER 5 L_method_start
     MAXSTACK = 2
     MAXLOCALS = 1

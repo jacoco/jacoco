@@ -1,6 +1,8 @@
    L_method_start
+// previous instruction starts ignore range 0
+    LINENUMBER 5 L_method_start
     GETSTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget.counter : I
     IRETURN
-    LINENUMBER 5 L_method_start
+// previous instruction ends ignore range 0
     MAXSTACK = 1
     MAXLOCALS = 0
