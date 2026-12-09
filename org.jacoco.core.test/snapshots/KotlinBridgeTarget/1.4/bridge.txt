@@ -1,0 +1,9 @@
+   L_method_start
+// previous instruction starts ignore range 0
+    LINENUMBER 5 L_method_start
+    ALOAD 0
+    INVOKEVIRTUAL org/jacoco/core/test/validation/kotlin/targets/KotlinBridgeTarget$C.m ()Ljava/lang/String;
+    ARETURN
+// previous instruction ends ignore range 0
+    MAXSTACK = 1
+    MAXLOCALS = 1
