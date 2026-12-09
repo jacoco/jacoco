@@ -18,14 +18,13 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashSet;
 
-import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.kotlin.targets.KotlinJvmSyntheticTarget;
 import org.junit.Test;
 
 /**
  * Test of code coverage in {@link KotlinJvmSyntheticTarget}.
  */
-public class KotlinJvmSyntheticTest extends ValidationTestBase {
+public class KotlinJvmSyntheticTest extends KotlinValidationTestBase {
 
 	public KotlinJvmSyntheticTest() {
 		super(KotlinJvmSyntheticTarget.class);
@@ -47,6 +46,13 @@ public class KotlinJvmSyntheticTest extends ValidationTestBase {
 	@Test
 	public void test_method_count() {
 		assertMethodCount(2);
+	}
+
+	/** Starting from {@link KOTLIN_1_4} */
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		assertSnapshot(KotlinJvmSyntheticTarget.class, "example", "example.txt", //
+				KOTLIN_1_4);
 	}
 
 }
