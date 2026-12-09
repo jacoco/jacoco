@@ -1,6 +1,8 @@
    L_method_start
+// previous instruction starts ignore range 0
+    LINENUMBER 5 L_method_start
     INVOKESTATIC org/jacoco/core/test/validation/java5/targets/SyntheticTarget$Inner.inc ()V
     RETURN
-    LINENUMBER 5 L_method_start
+// previous instruction ends ignore range 0
     MAXSTACK = 0
     MAXLOCALS = 0
