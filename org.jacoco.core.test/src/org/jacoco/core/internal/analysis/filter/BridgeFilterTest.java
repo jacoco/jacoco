@@ -34,6 +34,15 @@ public class BridgeFilterTest extends FilterTestBase {
 				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
 				"get", "()Ljava/lang/Object;",
 				"snapshots/SyntheticTarget/ecj/bridge.txt");
+
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"m", "()Ljava/lang/Object;",
+				"snapshots/KotlinBridgeTarget/1.4/bridge.txt");
+		assertSnapshot(filter,
+				Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE,
+				"m", "()Ljava/lang/Object;",
+				"snapshots/KotlinBridgeTarget/1.5/bridge.txt");
 	}
 
 	@Test
