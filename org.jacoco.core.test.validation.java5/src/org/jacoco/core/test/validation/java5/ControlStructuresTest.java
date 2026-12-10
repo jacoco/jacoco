@@ -12,8 +12,10 @@
  *******************************************************************************/
 package org.jacoco.core.test.validation.java5;
 
+import org.jacoco.core.test.validation.JavaVersion;
 import org.jacoco.core.test.validation.ValidationTestBase;
 import org.jacoco.core.test.validation.java5.targets.ControlStructuresTarget;
+import org.junit.Test;
 
 /**
  * Tests of basic Java control structures.
@@ -22,6 +24,32 @@ public class ControlStructuresTest extends ValidationTestBase {
 
 	public ControlStructuresTest() {
 		super(ControlStructuresTarget.class);
+	}
+
+	@Test
+	public void bytecodeSnapshots() throws Exception {
+		final String version = isJDKCompiler ? "" : "ecj/";
+		assertSnapshot(ControlStructuresTarget.class, "missedIfBlock",
+				version + "if.txt");
+		assertSnapshot(ControlStructuresTarget.class, "missedWhileBlock",
+				version + "while.txt");
+		assertSnapshot(ControlStructuresTarget.class, "executedDoWhileBlock",
+				"do_while.txt");
+		assertSnapshot(ControlStructuresTarget.class, "executedForBlock",
+				version + "for.txt");
+		if (!isJDKCompiler) {
+			assertSnapshot(ControlStructuresTarget.class, "missedForEachBlock",
+					"ecj/for_each.txt");
+		} else if (JavaVersion.current().isBefore("7")) {
+			assertSnapshot(ControlStructuresTarget.class, "missedForEachBlock",
+					"5/for_each.txt");
+		} else if (JavaVersion.current().isBefore("8")) {
+			assertSnapshot(ControlStructuresTarget.class, "missedForEachBlock",
+					"7/for_each.txt");
+		} else {
+			assertSnapshot(ControlStructuresTarget.class, "missedForEachBlock",
+					"for_each.txt");
+		}
 	}
 
 }

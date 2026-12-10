@@ -1,0 +1,13 @@
+   L_condition
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.f ()Z
+    IFEQ L_after
+   L_body
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop ()V
+    GOTO L_condition
+   L_after
+    RETURN
+    LINENUMBER 5 L_condition
+    LINENUMBER 6 L_body
+    LINENUMBER 9 L_after
+    MAXSTACK = 1
+    MAXLOCALS = 0
