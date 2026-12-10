@@ -1,0 +1,25 @@
+   L_init
+    INVOKESTATIC java/util/Collections.emptyList ()Ljava/util/List;
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 0
+   L_hasNext_next
+    ALOAD 0
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L_after
+    ALOAD 0
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    ASTORE 1
+   L_body
+    ALOAD 1
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop (Ljava/lang/Object;)V
+   L4
+    GOTO L_hasNext_next
+   L_after
+    RETURN
+    LOCALVARIABLE o Ljava/lang/Object; L_body L4 1
+    LOCALVARIABLE i$ Ljava/util/Iterator; L_hasNext_next L_after 0
+    LINENUMBER 5 L_init
+    LINENUMBER 6 L_body
+    LINENUMBER 9 L_after
+    MAXSTACK = 1
+    MAXLOCALS = 2

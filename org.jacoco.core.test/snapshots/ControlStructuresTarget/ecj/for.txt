@@ -1,0 +1,22 @@
+   L_init
+    ICONST_0
+    ISTORE 0
+   L1
+    GOTO L_condition
+   L_body
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop ()V
+   L_step
+    IINC 0 1
+   L_condition
+    ILOAD 0
+    ICONST_1
+    IF_ICMPLT L_body
+   L_after
+    RETURN
+    LOCALVARIABLE j I L1 L_after 0
+    LINENUMBER 5 L_init
+    LINENUMBER 6 L_body
+    LINENUMBER 5 L_step
+    LINENUMBER 9 L_after
+    MAXSTACK = 2
+    MAXLOCALS = 1
