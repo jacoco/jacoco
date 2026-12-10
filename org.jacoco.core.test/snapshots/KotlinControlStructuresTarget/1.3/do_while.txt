@@ -1,0 +1,14 @@
+   L_body
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.nop ()V
+   L_condition
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.f ()Z
+    IFNE L_body
+   L_after
+    RETURN
+   L3
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/kotlin/targets/KotlinControlStructuresTarget; L_body L3 0
+    LINENUMBER 5 L_body
+    LINENUMBER 6 L_condition
+    LINENUMBER 8 L_after
+    MAXSTACK = 1
+    MAXLOCALS = 1
