@@ -32,7 +32,9 @@
     ILOAD 6
     ISTORE 7
     ICONST_1
+// previous instruction starts ignore range 2
     IFEQ L_switch_restart
+// previous instruction ends ignore range 2
     ILOAD 6
     ISTORE 4
    L10
@@ -44,7 +46,9 @@
     ILOAD 6
     ISTORE 7
     ICONST_1
+// previous instruction starts ignore range 3
     IFEQ L_switch_restart
+// previous instruction ends ignore range 3
     ILOAD 6
     ISTORE 5
    L11

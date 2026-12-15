@@ -28,15 +28,7 @@ public class RecordPatternsTest extends ValidationTestBase {
 	}
 
 	public void assertInstanceof(final Line line) {
-		if (isJDKCompiler
-				// after https://bugs.openjdk.org/browse/JDK-8303374
-				&& !JavaVersion.current().isBefore("23")
-				// before https://bugs.openjdk.org/browse/JDK-8397218
-				&& JavaVersion.current().isBefore("28")) {
-			assertFullyCovered(line, 2, 4);
-		} else {
-			assertFullyCovered(line, 0, 2);
-		}
+		assertFullyCovered(line, 0, 2);
 	}
 
 	public void assertSwitchStatementLastCase(final Line line) {
@@ -45,7 +37,7 @@ public class RecordPatternsTest extends ValidationTestBase {
 				&& !JavaVersion.current().isBefore("23")
 				// before https://bugs.openjdk.org/browse/JDK-8397218
 				&& JavaVersion.current().isBefore("28")) {
-			assertPartlyCovered(line, 2, 2);
+			assertPartlyCovered(line, 0, 0);
 		} else {
 			assertFullyCovered(line);
 		}
