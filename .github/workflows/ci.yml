@@ -128,7 +128,7 @@ jobs:
       - name: 'Build'
         shell: bash
         run: |
-          ./mvnw.cmd -V -B -e \
+          ./mvnw -V -B -e \
             verify -Djdk.version=8 -Dbytecode.version=5 \
             -f org.jacoco.build \
             ${{ secrets.SONARQUBE_TOKEN && 'sonar:sonar' || '' }} \
