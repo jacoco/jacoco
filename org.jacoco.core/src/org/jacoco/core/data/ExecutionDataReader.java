@@ -66,12 +66,14 @@ public class ExecutionDataReader {
 	}
 
 	/**
-	 * Reads all data and reports it to the corresponding visitors. The stream
-	 * is read until its end or a command confirmation has been sent.
+	 * Reads data and reports it to the corresponding visitors. The stream is
+	 * read until its end or a block terminating the current read, such as a
+	 * remote command confirmation, is encountered.
 	 *
-	 * @return <code>true</code> if additional data can be expected after a
-	 *         command has been executed. <code>false</code> if the end of the
-	 *         stream has been reached.
+	 * @return <code>true</code> if the current read stopped at a command
+	 *         confirmation and the stream remains open for further calls to
+	 *         this method. <code>false</code> if the end of the stream has been
+	 *         reached.
 	 * @throws IOException
 	 *             might be thrown by the underlying input stream
 	 * @throws IncompatibleExecDataVersionException
