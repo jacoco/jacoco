@@ -129,6 +129,11 @@ public class KotlinGeneratedFilterTest extends FilterTestBase {
 	@Test
 	public void should_filter_instructions_without_line_numbers() {
 		context.sourceFileName = "Example.kt";
+		assertSnapshot(filter,
+				"snapshots/KotlinInlineTargetKt/1.4/inlined.txt");
+		assertSnapshot(filter,
+				"snapshots/KotlinInlineTargetKt/1.5/inlined.txt");
+
 		final MethodNode m = new MethodNode(InstrSupport.ASM_API_VERSION, 0,
 				"f", "()V", null, null);
 		m.visitInsn(Opcodes.ICONST_0);
