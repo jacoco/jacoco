@@ -86,17 +86,26 @@ public final class ClassBytes {
 			break;
 		case ContentTypeDetector.ZIPFILE:
 			bufferedInputStream.reset();
+			collect(location, new ZipInputStream(bufferedInputStream), "",
+					classBytesList);
+			break;
 		case /* JMOD */ 0x4A4D0100:
-			final ZipInputStream zipInputStream = new ZipInputStream(
-					bufferedInputStream);
-			ZipEntry zipEntry;
-			while ((zipEntry = zipInputStream.getNextEntry()) != null) {
-				collect(location + "@" + zipEntry.getName(), zipInputStream,
-						classBytesList);
+			collect(location, new ZipInputStream(bufferedInputStream),
+					"classes/", classBytesList);
+			break;
+		}
+	}
+
+	private static void collect(final String location,
+			final ZipInputStream zipInputStream, final String include,
+			final List<ClassBytes> classBytesList) throws IOException {
+		ZipEntry zipEntry;
+		while ((zipEntry = zipInputStream.getNextEntry()) != null) {
+			if (!zipEntry.getName().startsWith(include)) {
+				continue;
 			}
-			break;
-		default:
-			break;
+			collect(location + "@" + zipEntry.getName(), zipInputStream,
+					classBytesList);
 		}
 	}
 
