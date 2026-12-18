@@ -102,6 +102,12 @@
       "enabled": true,
       "groupName": "Kotlin",
       "addLabels": ["component: test", "language: Kotlin"]
+    },
+    {
+      "description": "Enable updates of gmavenplus-plugin",
+      "matchPackageNames": ["org.codehaus.gmavenplus:*"],
+      "enabled": true,
+      "addLabels": ["component: test"]
     }
   ]
 }
