@@ -31,7 +31,6 @@ public class PerformanceSuite implements IPerfScenario {
 		new ExecuteInstrumentedCodeScenario("game of life", Target03.class)
 				.run(output);
 		new InstrumentationSizeSzenario(Target03.class).run(output);
-		new InstrumentationTimeScenario(Target03.class, 1000).run(output);
 	}
 
 	public static void main(String[] args) throws Exception {
