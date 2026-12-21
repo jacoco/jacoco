@@ -19,11 +19,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.jacoco.report.ILanguageNames;
 import org.jacoco.report.IReportVisitor;
 import org.jacoco.report.MemoryOutput;
+import org.jacoco.report.OutputStreamStackTrace;
 import org.jacoco.report.ReportStructureTestDriver;
 import org.junit.After;
 import org.junit.Before;
@@ -55,6 +57,24 @@ public class CSVFormatterTest {
 	@After
 	public void teardown() {
 		output.assertClosed();
+	}
+
+	@Test
+	public void should_wrap_OutputStreamWriter_into_BufferedWriter()
+			throws IOException {
+		final OutputStreamStackTrace outputStream = new OutputStreamStackTrace(
+				CSVFormatterTest.class, output);
+		visitor = formatter.createVisitor(outputStream);
+		visitor.visitEnd();
+		assertEquals(Arrays.asList( //
+				"java.lang.Thread", //
+				"org.jacoco.report.OutputStreamStackTrace", //
+				"sun.nio.cs.StreamEncoder", //
+				"java.io.OutputStreamWriter", //
+				"java.io.BufferedWriter", //
+				"org.jacoco.report.csv.DelimitedWriter", //
+				"org.jacoco.report.csv.CSVFormatter"), //
+				outputStream.stack);
 	}
 
 	@Test
