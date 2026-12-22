@@ -16,7 +16,9 @@ import static org.junit.Assert.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Arrays;
 
+import org.jacoco.report.OutputStreamStackTrace;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -37,6 +39,23 @@ public class HTMLElementTest {
 	public void setup() throws IOException {
 		buffer = new ByteArrayOutputStream();
 		root = new HTMLElement(buffer, "UTF-8");
+	}
+
+	@Test
+	public void should_wrap_OutputStreamWriter_into_BufferedWriter()
+			throws IOException {
+		final OutputStreamStackTrace outputStream = new OutputStreamStackTrace(
+				HTMLElementTest.class, buffer);
+		root = new HTMLElement(outputStream, "UTF-8");
+		root.close();
+		assertEquals(Arrays.asList( //
+				"java.lang.Thread", //
+				"org.jacoco.report.OutputStreamStackTrace", //
+				"sun.nio.cs.StreamEncoder", //
+				"java.io.OutputStreamWriter", //
+				"java.io.BufferedWriter", //
+				"org.jacoco.report.internal.xml.XMLElement"), //
+				outputStream.stack);
 	}
 
 	@Test

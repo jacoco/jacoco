@@ -12,6 +12,7 @@
  *******************************************************************************/
 package org.jacoco.report.csv;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
@@ -75,8 +76,8 @@ public class CSVFormatter {
 	 */
 	public IReportVisitor createVisitor(final OutputStream output)
 			throws IOException {
-		final DelimitedWriter writer = new DelimitedWriter(
-				new OutputStreamWriter(output, outputEncoding));
+		final DelimitedWriter writer = new DelimitedWriter(new BufferedWriter(
+				new OutputStreamWriter(output, outputEncoding)));
 		final ClassRowWriter rowWriter = new ClassRowWriter(writer,
 				languageNames);
 		class Visitor extends CSVGroupHandler implements IReportVisitor {
