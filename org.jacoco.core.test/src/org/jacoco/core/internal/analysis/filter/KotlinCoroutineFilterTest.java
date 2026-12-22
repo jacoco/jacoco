@@ -43,6 +43,9 @@ public class KotlinCoroutineFilterTest extends FilterTestBase {
 				"snapshots/KotlinCoroutineTarget/2.1/suspending_lambda.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinCoroutineTarget/2.2/suspending_lambda.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/a1c688e81e04bb7afa4722b3b1546b9e4bfee831
+				"snapshots/KotlinCoroutineTarget/2.5/suspending_lambda.txt");
 	}
 
 	@Test
@@ -52,6 +55,9 @@ public class KotlinCoroutineFilterTest extends FilterTestBase {
 		assertSnapshot(filter,
 				// https://github.com/JetBrains/kotlin/commit/93782ff35da93ddd603dbf0fac208d7a47593eaa
 				"snapshots/KotlinCoroutineSuspendingLambdaTarget/2.2/suspending_lambda_with_parameter.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/a1c688e81e04bb7afa4722b3b1546b9e4bfee831
+				"snapshots/KotlinCoroutineSuspendingLambdaTarget/2.5/suspending_lambda_with_parameter.txt");
 	}
 
 	@Test
@@ -86,6 +92,12 @@ public class KotlinCoroutineFilterTest extends FilterTestBase {
 				"snapshots/KotlinCoroutineTarget/2.4/suspending_function_with_tail_call_optimization.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinCoroutineTarget/2.4.20/suspending_function_with_tail_call_optimization.txt");
+		assertSnapshot(filter,
+				// kotlin/coroutines/jvm/internal/TailCallAsyncStackTraceEntryKt.wrapContinuation
+				// https://github.com/JetBrains/kotlin/commit/3cfcae142bda27a01e4699c173e6a32f7af88bb6
+				// https://github.com/JetBrains/kotlin/commit/b5a60a73a0883a669548f83e3b3dc89feb3f527c
+				// https://github.com/JetBrains/kotlin/commit/8a2df762d25b0069633c91f541547cc80591879f
+				"snapshots/KotlinCoroutineTarget/2.5/suspending_function_with_tail_call_optimization.txt");
 	}
 
 	/**
@@ -112,6 +124,9 @@ public class KotlinCoroutineFilterTest extends FilterTestBase {
 				"snapshots/KotlinCoroutineTarget/2.1/suspending_lambda_without_suspension_points.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinCoroutineTarget/2.2/suspending_lambda_without_suspension_points.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/a1c688e81e04bb7afa4722b3b1546b9e4bfee831
+				"snapshots/KotlinCoroutineTarget/2.5/suspending_lambda_without_suspension_points.txt");
 	}
 
 	@Test
@@ -126,6 +141,9 @@ public class KotlinCoroutineFilterTest extends FilterTestBase {
 				"snapshots/KotlinCoroutineInlineValueClassTarget/2.2/suspending_lambda.txt");
 		assertSnapshot(filter,
 				"snapshots/KotlinCoroutineInlineValueClassTarget/2.2/suspending_function.txt");
+		assertSnapshot(filter,
+				// https://github.com/JetBrains/kotlin/commit/a1c688e81e04bb7afa4722b3b1546b9e4bfee831
+				"snapshots/KotlinCoroutineInlineValueClassTarget/2.5/suspending_lambda.txt");
 	}
 
 	/**

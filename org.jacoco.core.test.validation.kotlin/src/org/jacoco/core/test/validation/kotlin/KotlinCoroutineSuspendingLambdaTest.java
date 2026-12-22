@@ -33,7 +33,7 @@ public class KotlinCoroutineSuspendingLambdaTest
 						KotlinCoroutineSuspendingLambdaTarget.class.getName()
 								+ "$withParameter$1"),
 				"invokeSuspend", "suspending_lambda_with_parameter.txt",
-				KOTLIN_2_2, KOTLIN_2_1);
+				KOTLIN_2_5, KOTLIN_2_2, KOTLIN_2_1);
 	}
 
 }
