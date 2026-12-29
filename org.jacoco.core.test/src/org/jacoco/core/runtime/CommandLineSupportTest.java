@@ -120,6 +120,18 @@ public class CommandLineSupportTest {
 
 	@Test
 	public void testSplit10() {
+		assertEquals(Arrays.asList("a\\", "b c"),
+				CommandLineSupport.split("a\\ \"b c\""));
+	}
+
+	@Test
+	public void testSplit11() {
+		assertEquals(Arrays.asList("a\\", "b"),
+				CommandLineSupport.split("a\\ \tb"));
+	}
+
+	@Test
+	public void testSplit12() {
 		assertEquals(Arrays.asList("a\\b"), CommandLineSupport.split("a\\\\b"));
 	}
 
