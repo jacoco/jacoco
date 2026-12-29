@@ -44,6 +44,17 @@ public class ContentTypeDetectorTest {
 	}
 
 	@Test
+	public void testTruncatedClassFileHeader() throws IOException {
+		initData(0xCA, 0xFE, 0xBA, 0xBE);
+		assertEquals(ContentTypeDetector.UNKNOWN, detector.getType());
+		assertContent();
+
+		initData(0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x00, 0x00);
+		assertEquals(ContentTypeDetector.UNKNOWN, detector.getType());
+		assertContent();
+	}
+
+	@Test
 	public void testClassFile() throws IOException {
 		initData(TargetLoader
 				.getClassDataAsBytes(ContentTypeDetectorTest.class));

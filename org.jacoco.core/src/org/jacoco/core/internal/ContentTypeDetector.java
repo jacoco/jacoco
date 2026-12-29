@@ -77,10 +77,17 @@ public class ContentTypeDetector {
 			// and minor version of class file. Hopefully on practice number of
 			// architectures in single executable is less than 45, which is
 			// major version of Java 1.1 class files:
-			final int majorVersion = readInt(in) & 0xFFFF;
-			if (majorVersion >= 45) {
-				return CLASSFILE;
+			final int b1 = in.read();
+			final int b2 = in.read();
+			final int b3 = in.read();
+			final int b4 = in.read();
+			if ((b1 | b2 | b3 | b4) >= 0) {
+				final int majorVersion = b3 << 8 | b4;
+				if (majorVersion >= 45) {
+					return CLASSFILE;
+				}
 			}
+			break;
 		}
 		if ((header & 0xffff0000) == GZFILE) {
 			return GZFILE;
