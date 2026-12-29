@@ -201,6 +201,24 @@ public class BarColumnTest {
 		html.close();
 	}
 
+	@Test
+	public void testBarWidthDoesNotOverflowForLargeCounts() throws Exception {
+		// count * 120 overflows 32-bit int when count > Integer.MAX_VALUE / 120 (~17.9M)
+		final int missed = 20_000_000;
+		final int covered = 20_000_000;
+		final ITableItem i1 = createItem(missed, covered);
+		column.init(Arrays.asList(i1), createNode(missed, covered));
+		column.item(td, i1, resources, root);
+		final Document doc = parseDoc();
+
+		assertEquals("2",
+				support.findStr(doc, "count(/html/body/table/tr[1]/td/img)"));
+		assertEquals("60", support.findStr(doc,
+				"/html/body/table/tr[1]/td/img[1]/@width"));
+		assertEquals("60", support.findStr(doc,
+				"/html/body/table/tr[1]/td/img[2]/@width"));
+	}
+
 	private ITableItem createItem(final int missed, final int covered) {
 		final ICoverageNode node = createNode(missed, covered);
 		return new ITableItem() {
