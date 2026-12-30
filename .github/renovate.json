@@ -63,6 +63,7 @@
       "matchPackageNames": [
         "org.apache.maven.plugins:*",
         "org.codehaus.mojo:*",
+        "org.codehaus.gmavenplus:*",
         "com.diffplug.spotless:*",
         "org.apache.felix:*",
         "org.sonarsource.scanner.maven:*"
