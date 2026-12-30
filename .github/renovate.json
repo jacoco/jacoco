@@ -50,10 +50,19 @@
       "addLabels": ["component: build"]
     },
     {
-      "description": "Enable updates of Maven and Maven Wrapper",
+      "description": "Enable updates of Maven",
       "matchManagers": ["maven-wrapper"],
+      "matchPackageNames": ["org.apache.maven:apache-maven"],
       "enabled": true,
       "commitMessageTopic": "Maven",
+      "addLabels": ["component: build"]
+    },
+    {
+      "description": "Enable updates of Maven Wrapper",
+      "matchManagers": ["maven-wrapper"],
+      "matchPackageNames": ["org.apache.maven.wrapper:maven-wrapper"],
+      "enabled": true,
+      "commitMessageTopic": "Maven Wrapper",
       "addLabels": ["component: build"]
     },
     {
