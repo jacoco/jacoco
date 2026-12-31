@@ -109,13 +109,14 @@ final class CommandLineSupport {
 			case M_ESCAPED:
 				if (c == QUOTE || c == SLASH) {
 					current.setCharAt(current.length() - 1, c);
+					mode = M_PARSE_ARGUMENT;
 				} else if (c == endChar) {
 					addArgument(args, current);
 					mode = M_STRIP_WHITESPACE;
 				} else {
 					current.append(c);
+					mode = M_PARSE_ARGUMENT;
 				}
-				mode = M_PARSE_ARGUMENT;
 				break;
 			}
 		}
