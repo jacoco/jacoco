@@ -36,7 +36,7 @@ public class KotlinCoroutineInlineValueClassTest
 						KotlinCoroutineInlineValueClassTarget.class.getName()
 								+ "$suspendingLambda$1"),
 				"invokeSuspend", "suspending_lambda.txt", //
-				KOTLIN_2_2, KOTLIN_2_1, KOTLIN_2_0);
+				KOTLIN_2_5, KOTLIN_2_2, KOTLIN_2_1, KOTLIN_2_0);
 	}
 
 }
