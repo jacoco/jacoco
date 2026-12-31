@@ -1,0 +1,32 @@
+   L0
+    INVOKEDYNAMIC run()Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.altMetafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/scala/targets/ScalaAnonymousFunctionTarget$.$anonfun$main$1()V,
+      ()V,
+      0
+    ]
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.exec (Ljava/lang/Runnable;)V
+   L1
+    INVOKEDYNAMIC run()Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.altMetafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V,
+      // handle kind 0x6 : INVOKESTATIC
+      org/jacoco/core/test/validation/scala/targets/ScalaAnonymousFunctionTarget$.$anonfun$main$2()V,
+      ()V,
+      0
+    ]
+    INVOKESTATIC org/jacoco/core/test/validation/targets/Stubs.noexec (Ljava/lang/Runnable;)V
+    RETURN
+   L2
+    LOCALVARIABLE this Lorg/jacoco/core/test/validation/scala/targets/ScalaAnonymousFunctionTarget$; L0 L2 0
+    LOCALVARIABLE args [Ljava/lang/String; L0 L2 1
+    LINENUMBER 5 L0
+    LINENUMBER 9 L1
+    MAXSTACK = 1
+    MAXLOCALS = 2
