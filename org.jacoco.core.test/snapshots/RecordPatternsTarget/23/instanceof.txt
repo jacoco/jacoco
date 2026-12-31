@@ -15,7 +15,9 @@
     ILOAD 4
     ISTORE 5
     ICONST_1
+// previous instruction starts ignore range 2
     IFEQ L6
+// previous instruction ends ignore range 2
     ILOAD 4
     ISTORE 2
    L7
@@ -27,7 +29,9 @@
     ILOAD 4
     ISTORE 5
     ICONST_1
+// previous instruction starts ignore range 3
     IFEQ L6
+// previous instruction ends ignore range 3
     ILOAD 4
     ISTORE 3
    L_body
