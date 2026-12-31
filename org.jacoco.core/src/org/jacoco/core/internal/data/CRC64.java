@@ -27,10 +27,23 @@ public final class CRC64 {
 
 	private static final long POLY64REV = 0xd800000000000000L;
 
-	private static final long[] LOOKUPTABLE;
+	/**
+	 * Lookup tables for "slicing-by-8": {@code T0} is the classic byte-wise
+	 * table, {@code Tk} advances a byte through k further zero bytes, so eight
+	 * input bytes can be folded in per step. They are separate constants rather
+	 * than a two-dimensional array so that the JIT compiler knows their length
+	 * and can drop the array bounds checks.
+	 */
+	private static final long[] T0 = new long[0x100];
+	private static final long[] T1 = new long[0x100];
+	private static final long[] T2 = new long[0x100];
+	private static final long[] T3 = new long[0x100];
+	private static final long[] T4 = new long[0x100];
+	private static final long[] T5 = new long[0x100];
+	private static final long[] T6 = new long[0x100];
+	private static final long[] T7 = new long[0x100];
 
 	static {
-		LOOKUPTABLE = new long[0x100];
 		for (int i = 0; i < 0x100; i++) {
 			long v = i;
 			for (int j = 0; j < 8; j++) {
@@ -40,7 +53,21 @@ public final class CRC64 {
 					v = (v >>> 1);
 				}
 			}
-			LOOKUPTABLE[i] = v;
+			T0[i] = v;
+		}
+		next(T0, T1);
+		next(T1, T2);
+		next(T2, T3);
+		next(T3, T4);
+		next(T4, T5);
+		next(T5, T6);
+		next(T6, T7);
+	}
+
+	private static void next(final long[] previous, final long[] table) {
+		for (int i = 0; i < 0x100; i++) {
+			final long v = previous[i];
+			table[i] = (v >>> 8) ^ T0[(int) v & 0xff];
 		}
 	}
 
@@ -55,7 +82,7 @@ public final class CRC64 {
 	 */
 	private static long update(final long sum, final byte b) {
 		final int lookupidx = ((int) sum ^ b) & 0xff;
-		return (sum >>> 8) ^ LOOKUPTABLE[lookupidx];
+		return (sum >>> 8) ^ T0[lookupidx];
 	}
 
 	/**
@@ -73,7 +100,21 @@ public final class CRC64 {
 	 */
 	private static long update(long sum, final byte[] bytes,
 			final int fromIndexInclusive, final int toIndexExclusive) {
-		for (int i = fromIndexInclusive; i < toIndexExclusive; i++) {
+		int i = fromIndexInclusive;
+		for (; i <= toIndexExclusive - 8; i += 8) {
+			final long x = sum ^ ((bytes[i] & 0xffL)
+					| (bytes[i + 1] & 0xffL) << 8 | (bytes[i + 2] & 0xffL) << 16
+					| (bytes[i + 3] & 0xffL) << 24
+					| (bytes[i + 4] & 0xffL) << 32
+					| (bytes[i + 5] & 0xffL) << 40
+					| (bytes[i + 6] & 0xffL) << 48
+					| (bytes[i + 7] & 0xffL) << 56);
+			sum = T7[(int) x & 0xff] ^ T6[(int) (x >>> 8) & 0xff]
+					^ T5[(int) (x >>> 16) & 0xff] ^ T4[(int) (x >>> 24) & 0xff]
+					^ T3[(int) (x >>> 32) & 0xff] ^ T2[(int) (x >>> 40) & 0xff]
+					^ T1[(int) (x >>> 48) & 0xff] ^ T0[(int) (x >>> 56)];
+		}
+		for (; i < toIndexExclusive; i++) {
 			sum = update(sum, bytes[i]);
 		}
 		return sum;

@@ -15,6 +15,7 @@ package org.jacoco.core.internal.data;
 import static org.junit.Assert.assertEquals;
 
 import java.io.UnsupportedEncodingException;
+import java.util.Random;
 
 import org.jacoco.core.data.ExecutionDataWriter;
 import org.junit.Test;
@@ -25,6 +26,18 @@ import org.objectweb.asm.Opcodes;
  * Unit tests for {@link CRC64}.
  */
 public class CRC64Test {
+
+	private static final long[] REFERENCE_TABLE = new long[0x100];
+
+	static {
+		for (int i = 0; i < 0x100; i++) {
+			long v = i;
+			for (int j = 0; j < 8; j++) {
+				v = (v & 1) == 1 ? (v >>> 1) ^ 0xd800000000000000L : v >>> 1;
+			}
+			REFERENCE_TABLE[i] = v;
+		}
+	}
 
 	@Test
 	public void except_java_9_checksums_should_be_different_for_different_bytecode_versions() {
@@ -93,6 +106,53 @@ public class CRC64Test {
 		final long sum = CRC64
 				.classId("JACOCO_JACOCO_JACOCO_JACOCO".getBytes("ASCII"));
 		assertEquals(0xD8016B38AAD48308L, sum);
+	}
+
+	@Test
+	public void should_match_bytewise_reference_for_all_lengths() {
+		final Random random = new Random(42);
+		for (int length = 0; length <= 100; length++) {
+			final byte[] bytes = new byte[length];
+			random.nextBytes(bytes);
+			assertEquals("length " + length, referenceClassId(bytes),
+					CRC64.classId(bytes));
+		}
+	}
+
+	@Test
+	public void should_match_bytewise_reference_for_large_input() {
+		final byte[] bytes = new byte[100003];
+		new Random(42).nextBytes(bytes);
+		assertEquals(referenceClassId(bytes), CRC64.classId(bytes));
+	}
+
+	@Test
+	public void should_match_bytewise_reference_for_java_9_class_files() {
+		final Random random = new Random(42);
+		for (int length = 8; length <= 100; length++) {
+			final byte[] bytes = new byte[length];
+			random.nextBytes(bytes);
+			bytes[6] = 0x00;
+			bytes[7] = (byte) Opcodes.V9;
+			assertEquals("length " + length, referenceClassId(bytes),
+					CRC64.classId(bytes));
+		}
+	}
+
+	/**
+	 * Straightforward byte-at-a-time implementation, including the Java 9
+	 * workaround of {@link CRC64#classId(byte[])}.
+	 */
+	private static long referenceClassId(final byte[] bytes) {
+		long sum = 0;
+		for (int i = 0; i < bytes.length; i++) {
+			byte b = bytes[i];
+			if (i == 7 && bytes[6] == 0x00 && b == Opcodes.V9) {
+				b = (byte) Opcodes.V1_8;
+			}
+			sum = (sum >>> 8) ^ REFERENCE_TABLE[((int) sum ^ b) & 0xff];
+		}
+		return sum;
 	}
 
 }
