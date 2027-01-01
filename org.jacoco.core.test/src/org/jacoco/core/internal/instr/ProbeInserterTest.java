@@ -192,6 +192,34 @@ public class ProbeInserterTest {
 	}
 
 	@Test
+	public void visitLocalVariable_should_preserve_start_of_local_variable_in_parameter_slot() {
+		ProbeInserter pi = new ProbeInserter(Opcodes.ACC_STATIC, "m", "(I)V",
+				actualVisitor, arrayStrategy);
+
+		pi.visitCode();
+		final Label initial = new Label();
+		pi.visitLabel(initial);
+		pi.visitInsn(Opcodes.NOP);
+		final Label start = new Label();
+		pi.visitLabel(start);
+		final Label end = new Label();
+		pi.visitLabel(end);
+
+		pi.visitLocalVariable("p", "I", null, initial, end, 0);
+		pi.visitLocalVariable("x", "I", null, start, end, 0);
+
+		final Label begin = new Label();
+		expectedVisitor.visitLabel(begin);
+		expectedVisitor.visitLdcInsn("init");
+		expectedVisitor.visitLabel(initial);
+		expectedVisitor.visitInsn(Opcodes.NOP);
+		expectedVisitor.visitLabel(start);
+		expectedVisitor.visitLabel(end);
+		expectedVisitor.visitLocalVariable("p", "I", null, begin, end, 0);
+		expectedVisitor.visitLocalVariable("x", "I", null, start, end, 0);
+	}
+
+	@Test
 	public void should_remap_LocalVariableAnnotation() {
 		ProbeInserter pi = new ProbeInserter(0, "m", "(I)V", actualVisitor,
 				arrayStrategy);
