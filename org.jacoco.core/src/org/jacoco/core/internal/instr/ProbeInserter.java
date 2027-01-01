@@ -47,6 +47,9 @@ class ProbeInserter extends MethodVisitor implements IProbeInserter {
 	/** Label for the new beginning of the method */
 	private final Label beginLabel;
 
+	/** Label at the beginning of the original method code */
+	private Label firstLabel;
+
 	/** Maximum stack usage of the code to access the probe array. */
 	private int accessorStackSize;
 
@@ -109,6 +112,14 @@ class ProbeInserter extends MethodVisitor implements IProbeInserter {
 	}
 
 	@Override
+	public void visitLabel(final Label label) {
+		if (firstLabel == null) {
+			firstLabel = label;
+		}
+		mv.visitLabel(label);
+	}
+
+	@Override
 	public final void visitVarInsn(final int opcode, final int var) {
 		mv.visitVarInsn(opcode, map(var));
 	}
@@ -122,7 +133,7 @@ class ProbeInserter extends MethodVisitor implements IProbeInserter {
 	public final void visitLocalVariable(final String name, final String desc,
 			final String signature, final Label start, final Label end,
 			final int index) {
-		if (index < variable - 1) {
+		if (index < variable - 1 && start == firstLabel) {
 			// Method parameters are still valid from the very beginning
 			mv.visitLocalVariable(name, desc, signature, beginLabel, end,
 					index);
