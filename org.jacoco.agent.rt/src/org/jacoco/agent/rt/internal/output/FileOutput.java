@@ -79,6 +79,11 @@ public class FileOutput implements IAgentOutput {
 		final FileChannel fc = file.getChannel();
 		int retries = 0;
 		while (true) {
+			// FileChannel.lock() throws FileLockInterruptionException when the
+			// thread is interrupted, which can happen when a class is loaded on
+			// a thread that is already interrupted. Clear the status while
+			// acquiring the lock and restore it afterwards.
+			final boolean interrupted = Thread.interrupted();
 			try {
 				// An agent from another JVM might have a lock. In this case
 				// this method blocks until the lock is freed.
@@ -104,6 +109,10 @@ public class FileOutput implements IAgentOutput {
 				// OverlappingFileLockException and retry lock acquisition:
 				if (retries++ > LOCK_RETRY_COUNT) {
 					throw e;
+				}
+			} finally {
+				if (interrupted) {
+					Thread.currentThread().interrupt();
 				}
 			}
 			try {
