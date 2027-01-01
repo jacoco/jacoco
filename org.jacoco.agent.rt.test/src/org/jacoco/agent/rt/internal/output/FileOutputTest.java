@@ -114,6 +114,23 @@ public class FileOutputTest {
 	}
 
 	@Test
+	public void startup_should_preserve_interrupt_status_when_execfile_is_not_locked()
+			throws Exception {
+		File destFile = folder.newFile("jacoco.exec");
+		AgentOptions options = new AgentOptions();
+		options.setDestfile(destFile.getAbsolutePath());
+		FileOutput controller = new FileOutput();
+		Thread.currentThread().interrupt();
+
+		try {
+			controller.startup(options, new RuntimeData());
+			assertTrue(Thread.currentThread().isInterrupted());
+		} finally {
+			Thread.interrupted();
+		}
+	}
+
+	@Test
 	public void startup_should_throw_InterruptedIOException_when_execfile_is_locked_and_thread_is_interrupted()
 			throws Exception {
 		if (JavaVersion.current().isBefore("1.6")) {
