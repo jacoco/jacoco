@@ -45,7 +45,7 @@ public class KotlinJvmSyntheticTest extends KotlinValidationTestBase {
 
 	@Test
 	public void test_method_count() {
-		assertMethodCount(2);
+		assertMethodCount(/* main + example + constructor */ 3);
 	}
 
 	/** Starting from {@link KOTLIN_1_4} */

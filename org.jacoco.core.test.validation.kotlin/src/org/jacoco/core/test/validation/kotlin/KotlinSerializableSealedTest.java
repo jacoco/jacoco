@@ -37,7 +37,7 @@ public class KotlinSerializableSealedTest extends ValidationTestBase {
 	@Test
 	public void test_method_count() {
 		assertMethodCount(
-				/* main + static initializer + constructor + getter */4);
+				/* main + static initializer + 5 constructors + getter */ 8);
 	}
 
 }

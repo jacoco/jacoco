@@ -25,6 +25,10 @@ final class PrivateEmptyNoArgConstructorFilter implements IFilter {
 
 	public void filter(final MethodNode methodNode,
 			final IFilterContext context, final IFilterOutput output) {
+		if (context.getClassAnnotations()
+				.contains(Filters.KOTLIN_METADATA_DESC)) {
+			return;
+		}
 		if ((methodNode.access & Opcodes.ACC_PRIVATE) != 0
 				&& CONSTRUCTOR_NAME.equals(methodNode.name)
 				&& CONSTRUCTOR_DESC.equals(methodNode.desc) && new Matcher()
