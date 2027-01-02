@@ -46,7 +46,7 @@ public class KotlinInlineReifiedTest extends ValidationTestBase {
 
 	@Test
 	public void test_method_count() {
-		assertMethodCount(2);
+		assertMethodCount(/* main + example + constructor */ 3);
 	}
 
 }

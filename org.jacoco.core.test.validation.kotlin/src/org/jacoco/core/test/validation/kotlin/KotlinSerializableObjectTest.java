@@ -27,7 +27,7 @@ public class KotlinSerializableObjectTest extends ValidationTestBase {
 
 	@Test
 	public void test_method_count() {
-		assertMethodCount(/* main + static initializer */2);
+		assertMethodCount(/* main + static initializer + 2 constructors */ 4);
 	}
 
 }

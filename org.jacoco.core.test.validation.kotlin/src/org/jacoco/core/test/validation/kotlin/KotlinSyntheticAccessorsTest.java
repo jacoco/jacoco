@@ -47,7 +47,7 @@ public class KotlinSyntheticAccessorsTest extends KotlinValidationTestBase {
 
 	@Test
 	public void test_method_count() {
-		assertMethodCount(/* main + 2 in Outer + 2 in Inner */ 5);
+		assertMethodCount(/* main + 2 in Outer + 2 in Inner + constructor */ 6);
 	}
 
 	/** Starting from {@link #KOTLIN_1_4} */

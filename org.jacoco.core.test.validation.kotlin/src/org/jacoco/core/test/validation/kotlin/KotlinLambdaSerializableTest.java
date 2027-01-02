@@ -45,7 +45,7 @@ public class KotlinLambdaSerializableTest extends KotlinValidationTestBase {
 
 	@Test
 	public void test_method_count() {
-		assertMethodCount(/* main + lambda */ 2);
+		assertMethodCount(/* main + lambda + constructor */ 3);
 	}
 
 	@Test
