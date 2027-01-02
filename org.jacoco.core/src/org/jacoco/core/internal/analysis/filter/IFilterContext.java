@@ -56,4 +56,10 @@ public interface IFilterContext {
 	 */
 	KotlinSMAP getKotlinSMAP();
 
+	/**
+	 * @return kind of {@code kotlin.Metadata} annotation or {@code -1} if not
+	 *         available
+	 */
+	int getKotlinMetadataKind();
+
 }

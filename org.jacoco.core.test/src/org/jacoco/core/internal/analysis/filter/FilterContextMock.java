@@ -27,6 +27,7 @@ public class FilterContextMock implements IFilterContext {
 	public Set<String> classAttributes = new HashSet<String>();
 	public String sourceFileName = "Foo.java";
 	public KotlinSMAP kotlinSMAP;
+	public int kotlinMetadataKind = -1;
 
 	public String getClassName() {
 		return className;
@@ -54,6 +55,10 @@ public class FilterContextMock implements IFilterContext {
 
 	public KotlinSMAP getKotlinSMAP() {
 		return kotlinSMAP;
+	}
+
+	public int getKotlinMetadataKind() {
+		return kotlinMetadataKind;
 	}
 
 }

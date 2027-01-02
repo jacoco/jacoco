@@ -20,13 +20,37 @@ import org.objectweb.asm.tree.MethodNode;
  */
 final class SyntheticClassFilter implements IFilter {
 
+	/**
+	 * Kind of {@code kotlin.Metadata} annotation for a file facade.
+	 */
+	private static final int KOTLIN_METADATA_KIND_FILE_FACADE = 2;
+
+	/**
+	 * Kind of {@code kotlin.Metadata} annotation for a multifile class part.
+	 */
+	private static final int KOTLIN_METADATA_KIND_MULTIFILE_CLASS_PART = 5;
+
 	public void filter(final MethodNode methodNode,
 			final IFilterContext context, final IFilterOutput output) {
 		if ((context.getClassAccess() & Opcodes.ACC_SYNTHETIC) == 0) {
 			return;
 		}
+		if (isKotlinFileFacadeOrMultifileClassPart(context)) {
+			return;
+		}
 		output.ignore(methodNode.instructions.getFirst(),
 				methodNode.instructions.getLast());
+	}
+
+	private static boolean isKotlinFileFacadeOrMultifileClassPart(
+			final IFilterContext context) {
+		if (!context.getClassAnnotations()
+				.contains(Filters.KOTLIN_METADATA_DESC)) {
+			return false;
+		}
+		final int kind = context.getKotlinMetadataKind();
+		return kind == KOTLIN_METADATA_KIND_FILE_FACADE
+				|| kind == KOTLIN_METADATA_KIND_MULTIFILE_CLASS_PART;
 	}
 
 }
