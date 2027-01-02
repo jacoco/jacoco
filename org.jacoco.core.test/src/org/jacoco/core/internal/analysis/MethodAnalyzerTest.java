@@ -163,14 +163,10 @@ public class MethodAnalyzerTest implements IProbeIdGenerator {
 	}
 
 	@Test
-	public void zero_line_number_should_create_1_probe() {
+	public void zero_line_number_should_create_2_probes() {
 		createZeroLineNumber();
 		runMethodAnalzer();
-		assertEquals(1, nextProbeId);
-
-		// workaround for zero line number can be removed if needed
-		// during change of exec file version
-		assertEquals(0x1007, ExecutionDataWriter.FORMAT_VERSION);
+		assertEquals(2, nextProbeId);
 	}
 
 	@Test
@@ -184,9 +180,10 @@ public class MethodAnalyzerTest implements IProbeIdGenerator {
 	}
 
 	@Test
-	public void zero_line_number_should_show_covered_when_probe_is_executed() {
+	public void zero_line_number_should_show_covered_when_probes_are_executed() {
 		createZeroLineNumber();
 		probes[0] = true;
+		probes[1] = true;
 		runMethodAnalzer();
 
 		assertLine(1001, 0, 1, 0, 0);
@@ -1033,6 +1030,23 @@ public class MethodAnalyzerTest implements IProbeIdGenerator {
 		assertLine(1001, 1, 0, 0, 0);
 		assertLine(1002, 2, 0, 0, 0);
 		assertLine(1003, 3, 0, 0, 0);
+	}
+
+	@Test
+	public void multiple_labels_at_same_instruction_should_create_3_probes() {
+		final Label l0 = new Label();
+		final Label l1 = new Label();
+		final Label l2 = new Label();
+		method.visitLabel(l0);
+		method.visitLineNumber(1001, l0);
+		method.visitVarInsn(Opcodes.ALOAD, 1);
+		method.visitJumpInsn(Opcodes.IFNE, l1);
+		method.visitJumpInsn(Opcodes.GOTO, l2);
+		method.visitLabel(l1);
+		method.visitLabel(l2);
+		method.visitInsn(Opcodes.RETURN);
+		runMethodAnalzer();
+		assertEquals(3, nextProbeId);
 	}
 
 	private void runMethodAnalzer() {

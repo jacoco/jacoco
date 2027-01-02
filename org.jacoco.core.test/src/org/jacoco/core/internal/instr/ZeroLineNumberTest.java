@@ -30,12 +30,12 @@ import org.objectweb.asm.Opcodes;
 /**
  * @see org.jacoco.core.internal.flow.LabelFlowAnalyzer#visitLineNumber(int,
  *      Label)
- * @see org.jacoco.core.internal.analysis.MethodAnalyzerTest#zero_line_number_should_create_1_probe()
+ * @see org.jacoco.core.internal.analysis.MethodAnalyzerTest#zero_line_number_should_create_2_probes()
  */
 public class ZeroLineNumberTest {
 
 	@Test
-	public void zero_line_numbers_should_be_preserved_during_instrumentation_and_should_not_cause_insertion_of_additional_probes()
+	public void zero_line_numbers_should_be_preserved_during_instrumentation()
 			throws Exception {
 		final IRuntime runtime = new SystemPropertiesRuntime();
 		final RuntimeData data = new RuntimeData();
@@ -53,7 +53,7 @@ public class ZeroLineNumberTest {
 			assertEquals(0, e.getStackTrace()[1].getLineNumber());
 		}
 
-		data.getExecutionData(CRC64.classId(original), "Sample", 2);
+		data.getExecutionData(CRC64.classId(original), "Sample", 3);
 	}
 
 	private static byte[] createClass() {

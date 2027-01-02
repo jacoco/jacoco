@@ -12,8 +12,6 @@
  *******************************************************************************/
 package org.jacoco.core.internal.data;
 
-import org.objectweb.asm.Opcodes;
-
 /**
  * CRC64 checksum calculator based on the polynom specified in ISO 3309. The
  * implementation is based on the following publications:
@@ -87,14 +85,6 @@ public final class CRC64 {
 	 * @return class identifier
 	 */
 	public static long classId(final byte[] bytes) {
-		if (bytes.length > 7 && bytes[6] == 0x00 && bytes[7] == Opcodes.V9) {
-			// To support early versions of Java 9 we did a trick - change of
-			// Java 9 class files version on Java 8. Unfortunately this also
-			// affected class identifiers.
-			long sum = update(0, bytes, 0, 7);
-			sum = update(sum, (byte) Opcodes.V1_8);
-			return update(sum, bytes, 8, bytes.length);
-		}
 		return update(0, bytes, 0, bytes.length);
 	}
 

@@ -313,18 +313,10 @@ public class LabelFlowAnalyzerTest {
 		assertSame(label, analyzer.lineStart);
 	}
 
-	/**
-	 * @see org.jacoco.core.internal.analysis.MethodAnalyzerTest#zero_line_number_should_create_1_probe()
-	 * @see org.jacoco.core.internal.instr.ZeroLineNumberTest
-	 */
 	@Test
-	public void visitLineNumber_should_skip_zero() {
+	public void visitLineNumber_should_not_skip_zero() {
 		analyzer.visitLineNumber(0, label);
-		assertNull(analyzer.lineStart);
-
-		// workaround for zero line number can be removed if needed
-		// during change of exec file version
-		assertEquals(0x1007, ExecutionDataWriter.FORMAT_VERSION);
+		assertSame(label, analyzer.lineStart);
 	}
 
 	@Test
