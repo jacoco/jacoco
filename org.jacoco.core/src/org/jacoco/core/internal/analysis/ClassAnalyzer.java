@@ -51,6 +51,8 @@ public class ClassAnalyzer extends ClassProbesVisitor
 	private KotlinSMAP smap;
 	private final HashMap<String, SourceNodeImpl> fragments = new HashMap<String, SourceNodeImpl>();
 
+	private int kotlinMetadataKind = -1;
+
 	private final IFilter filter;
 
 	/**
@@ -92,6 +94,16 @@ public class ClassAnalyzer extends ClassProbesVisitor
 			sourceDebugExtension = null;
 		}
 		classAnnotations.add(desc);
+		if (Filters.KOTLIN_METADATA_DESC.equals(desc)) {
+			return new AnnotationVisitor(InstrSupport.ASM_API_VERSION) {
+				@Override
+				public void visit(final String name, final Object value) {
+					if ("k".equals(name) && value instanceof Integer) {
+						kotlinMetadataKind = ((Integer) value).intValue();
+					}
+				}
+			};
+		}
 		return super.visitAnnotation(desc, visible);
 	}
 
@@ -227,6 +239,10 @@ public class ClassAnalyzer extends ClassProbesVisitor
 
 	public KotlinSMAP getKotlinSMAP() {
 		return smap;
+	}
+
+	public int getKotlinMetadataKind() {
+		return kotlinMetadataKind;
 	}
 
 }

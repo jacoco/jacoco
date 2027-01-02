@@ -23,6 +23,7 @@ import org.jacoco.core.internal.instr.InstrSupport;
 import org.jacoco.core.test.TextBlock;
 import org.junit.Before;
 import org.junit.Test;
+import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.Attribute;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.Opcodes;
@@ -102,6 +103,15 @@ public class ClassAnalyzerTest {
 		assertTrue(analyzer.getClassAnnotations().isEmpty());
 		analyzer.visitAnnotation("Lpkg/Annotation;", true);
 		assertTrue(analyzer.getClassAnnotations().contains("Lpkg/Annotation;"));
+	}
+
+	@Test
+	public void should_collect_kotlin_metadata_kind() {
+		assertEquals(-1, analyzer.getKotlinMetadataKind());
+		final AnnotationVisitor visitor = analyzer
+				.visitAnnotation("Lkotlin/Metadata;", false);
+		visitor.visit("k", Integer.valueOf(2));
+		assertEquals(2, analyzer.getKotlinMetadataKind());
 	}
 
 	@Test
