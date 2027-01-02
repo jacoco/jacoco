@@ -16,7 +16,6 @@ import static org.junit.Assert.assertEquals;
 
 import java.io.UnsupportedEncodingException;
 
-import org.jacoco.core.data.ExecutionDataWriter;
 import org.junit.Test;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
@@ -27,15 +26,11 @@ import org.objectweb.asm.Opcodes;
 public class CRC64Test {
 
 	@Test
-	public void except_java_9_checksums_should_be_different_for_different_bytecode_versions() {
+	public void checksums_should_be_different_for_different_bytecode_versions() {
 		assertEquals(0x589E9080A572741EL,
 				CRC64.classId(createClass(Opcodes.V10)));
 
-		// should remove workaround for Java 9
-		// during change of exec file version
-		assertEquals(0x1007, ExecutionDataWriter.FORMAT_VERSION);
-
-		assertEquals(0xB5284860A572741CL,
+		assertEquals(0xC3F32410A572741DL,
 				CRC64.classId(createClass(Opcodes.V9)));
 
 		assertEquals(0xB5284860A572741CL,
